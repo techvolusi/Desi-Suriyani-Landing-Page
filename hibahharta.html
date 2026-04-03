@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hibah Hartanah – Rakyat Trustee Berhad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      /* LIGHTER THEME */
+      --navy: #1e6a9e;
+      --navy-dark: #175f8c;
+      --navy-deeper: #123a5a;
+      --cyan: #39d8f8;
+      --cyan-light: #85e8fb;
+      --cyan-dim: rgba(57,216,248,0.18);
+      --cyan-glow: rgba(57,216,248,0.4);
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.80);
+      --gold: #e8c55a;
+      --card-bg: rgba(30,106,158,0.50);
+      --border: rgba(57,216,248,0.28);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:#174f7a;color:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#174f7a}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(18,58,90,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-logo img{height:40px}
+    .nav-back{display:flex;align-items:center;gap:0.5rem;color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+    .nav-back:hover{color:var(--cyan)}
+    .nav-cta{background:var(--cyan);color:var(--navy-deeper);padding:0.5rem 1.3rem;border-radius:50px;font-weight:600;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:all 0.25s;white-space:nowrap;box-shadow:0 0 18px var(--cyan-glow);}
+    .nav-cta:hover{background:var(--cyan-light);transform:translateY(-1px);box-shadow:0 0 28px var(--cyan-glow);}
+
+.hero{padding:8rem 6% 5rem;position:relative;overflow:hidden;background:linear-gradient(135deg, #1e6a9e 0%, #174f7a 50%, #123a5a 100%);}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 70% 50%,rgba(30,106,158,0.7) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 10% 80%,rgba(57,216,248,0.12) 0%,transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--cyan-dim);border:1px solid var(--border);padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:600;color:var(--cyan);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:1rem}
+    .hero h1 em{font-style:italic;color:var(--cyan)}
+    .hero-desc{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:2rem}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* INFO CARD */
+    .info-card{background:var(--card-bg);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(57,216,248,0.08);position:relative;overflow:hidden;backdrop-filter:blur(12px);}
+    .info-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .ic-label{font-size:0.72rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.4rem}
+    .ic-row{display:flex;justify-content:space-between;align-items:flex-start;padding:0.7rem 0;border-bottom:1px solid rgba(57,216,248,0.08);font-size:0.85rem;gap:1rem}
+    .ic-row:last-of-type{border-bottom:none}
+    .ic-row .lbl{color:var(--muted);flex-shrink:0}
+    .ic-row .val{font-weight:600;color:var(--white);text-align:right}
+    .ic-row .val.cyan{color:var(--cyan)}
+    .ic-row .val.gold{color:var(--gold)}
+    .ic-highlight{background:linear-gradient(135deg,rgba(57,216,248,0.12),rgba(30,106,158,0.4));border:1px solid rgba(57,216,248,0.3);border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0;text-align:center}
+    .ic-highlight p{font-size:0.78rem;color:var(--muted);margin-bottom:0.3rem}
+    .ic-highlight .big{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--cyan)}
+    .ic-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;background:#25D366;color:#fff;padding:0.85rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1.2rem;transition:all 0.25s;box-shadow:0 0 20px rgba(37,211,102,0.35);}
+    .ic-cta:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+
+.section{padding:5rem 6%}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem}
+    .section-label::before, .section-label::after { content:''; flex:1; height:1px; background:rgba(57,216,248,0.3); min-width:30px; }
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:0.8rem}
+    .section-sub{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:620px}
+
+.kelebihan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.5rem}
+    .kelebihan-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all 0.3s}
+    .kelebihan-card:hover{border-color:rgba(57,216,248,0.4);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .kelebihan-icon{width:48px;height:48px;border-radius:12px;background:var(--cyan-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+    .kelebihan-card h4{font-weight:600;font-size:0.95rem;margin-bottom:0.3rem}
+    .kelebihan-card p{font-size:0.82rem;color:var(--muted);line-height:1.6}
+
+/* PROSES */
+    .flow-section{padding:5rem 6%;background:linear-gradient(180deg,rgba(30,106,158,0.3) 0%,transparent 100%);border-top:1px solid var(--border)}
+    .flow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
+    .flow-steps::before{content:'';position:absolute;top:36px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0.3}
+    .flow-step{text-align:center;position:relative;z-index:1}
+    .flow-num{width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;background:rgba(30,106,158,0.6);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;position:relative}
+    .flow-num .badge{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:var(--navy-deeper);font-size:0.68rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .flow-step h4{font-weight:600;font-size:0.9rem;margin-bottom:0.4rem;font-family:'Playfair Display',serif;}
+    .flow-step p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* FI SECTION */
+    .fi-section{padding:5rem 6%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(30,106,158,0.2) 0%,transparent 100%)}
+    .fi-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+    .fi-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+    .fi-card-header{padding:1.2rem 1.5rem;background:var(--navy);border-bottom:1px solid var(--border)}
+    .fi-card-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+    .fi-card-body{padding:1.2rem 1.5rem}
+    .fi-table{width:100%;border-collapse:collapse;font-size:0.83rem}
+    .fi-table th{text-align:left;color:var(--cyan);font-size:0.73rem;text-transform:uppercase;letter-spacing:0.05em;padding:0.5rem 0;border-bottom:1px solid var(--border);font-weight:600}
+    .fi-table td{padding:0.65rem 0;border-bottom:1px solid rgba(57,216,248,0.06);color:var(--muted)}
+    .fi-table td:last-child{font-weight:600;color:var(--white);text-align:right}
+    .fi-table tr.highlight td{color:var(--cyan);font-weight:700;border-top:1px solid var(--border)}
+    .fi-note{background:rgba(232,197,90,0.1);border:1px solid rgba(232,197,90,0.25);border-radius:10px;padding:0.9rem 1.2rem;font-size:0.81rem;color:rgba(255,255,255,0.85);line-height:1.65;margin-top:1rem}
+
+/* DUTI SETEM TABLE */
+    .duti-section{padding:5rem 6%;padding-top:0}
+    .duti-full{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:2rem}
+    .duti-header{padding:1.2rem 1.5rem;background:var(--navy);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .duti-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+    .duti-header .badge-free{background:rgba(57,216,248,0.15);border:1px solid var(--border);color:var(--cyan);font-size:0.75rem;font-weight:600;padding:0.3rem 0.8rem;border-radius:50px}
+    .duti-body{padding:0}
+    .duti-table{width:100%;border-collapse:collapse;font-size:0.84rem}
+    .duti-table th{padding:0.8rem 1.5rem;text-align:left;color:var(--cyan);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;background:rgba(30,106,158,0.3);font-weight:600}
+    .duti-table td{padding:0.75rem 1.5rem;border-top:1px solid rgba(57,216,248,0.06);color:var(--muted)}
+    .duti-table td:last-child{font-weight:600;color:var(--white);text-align:right}
+    .duti-table tr.exempt td{color:var(--gold);font-style:italic}
+    .exempt-list{padding:1.2rem 1.5rem;border-top:1px solid var(--border)}
+    .exempt-list h4{font-size:0.85rem;font-weight:600;color:var(--cyan);margin-bottom:0.8rem}
+    .exempt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem}
+    .exempt-item{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--muted)}
+    .exempt-item::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0}
+
+/* FAQ */
+    .faq-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+    .faq-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .faq-q{padding:1.1rem 1.4rem;font-weight:600;font-size:0.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+    .faq-q:hover{color:var(--cyan)}
+    .faq-q .arrow{font-size:0.7rem;transition:transform 0.3s;flex-shrink:0}
+    .faq-a{padding:0 1.4rem;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:0.85rem;color:var(--muted);line-height:1.7}
+    .faq-item.open .faq-a{max-height:220px;padding:0 1.4rem 1.2rem}
+    .faq-item.open .arrow{transform:rotate(180deg);color:var(--cyan)}
+
+.cta-banner{margin:0 6% 5rem;background:linear-gradient(135deg, #1e6a9e 0%, rgba(57,216,248,0.2) 100%);border:1px solid rgba(57,216,248,0.3);border-radius:24px;padding:3.5rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(57,216,248,0.25);}
+    .cta-banner::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;margin-bottom:0.4rem}
+    .cta-banner p{color:var(--muted);font-size:0.9rem}
+    .cta-banner-btns{display:flex;gap:0.8rem;flex-shrink:0;position:relative;z-index:1}
+
+.btn-wa{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 20px rgba(37,211,102,0.35);transition:all 0.25s}
+    .btn-wa:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid var(--border);color:var(--white);padding:0.8rem 1.8rem;border-radius:50px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all 0.25s}
+    .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
+
+footer{background:rgba(10,28,44,0.98);border-top:1px solid var(--border);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer img{height:36px}
+    footer p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+    footer a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    footer a:hover{color:var(--cyan)}
+
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:500;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:floatBounce 3s ease-in-out infinite}
+    .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.7);}
+    @keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:768px){
+      .hero-grid,.fi-grid,.kelebihan-grid{grid-template-columns:1fr}
+      .flow-steps{grid-template-columns:1fr}
+      .flow-steps::before{display:none}
+      .exempt-grid{grid-template-columns:1fr}
+      .cta-banner{flex-direction:column;text-align:center;margin:0 4% 4rem}
+      .cta-banner-btns{flex-direction:column;width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/></div>
+  <a href="https://dss-solution.com/DSS_Estate_Planner" class="nav-back">← Kembali ke Laman Utama</a>
+  <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Hibah+Hartanah." class="nav-cta">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15"><path fill="#25D366" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+    Tanya Sekarang
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">🏠 Produk Rakyat Trustee Berhad</div>
+      <h1>Hibah Hartanah<br/><em>Serahkan Harta</em><br/>Ikut Kehendak Anda</h1>
+      <p class="hero-desc">Hibah Hartanah RTB membolehkan anda menghibahkan harta kepada sesiapa sahaja — termasuk individu bukan Muslim. Penghibah kekal menikmati manfaat harta semasa hidup, dan harta tidak tertakluk kepada pembahagian pusaka selepas kematian.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Hibah+Hartanah+Rakyat+Trustee." class="btn-wa">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+          Daftar Sekarang
+        </a>
+        <a href="#fi" class="btn-secondary">Lihat Fi & Duti Setem ↓</a>
+      </div>
+    </div>
+
+<div class="info-card">
+      <div class="ic-label">✦ Ringkasan Produk</div>
+      <div class="ic-row"><span class="lbl">Fi Pendaftaran</span><span class="val cyan">RM1,500 (maks 2 hartanah)</span></div>
+      <div class="ic-row"><span class="lbl">Hartanah Tambahan</span><span class="val">RM500 / hartanah (ke-3 dst)</span></div>
+      <div class="ic-row"><span class="lbl">Fi Pentadbiran</span><span class="val">0.5%</span></div>
+      <div class="ic-row"><span class="lbl">Penerima Hibah</span><span class="val cyan">Sesiapa Sahaja</span></div>
+      <div class="ic-row"><span class="lbl">Termasuk Bukan Muslim</span><span class="val gold">✓ Ya</span></div>
+      <div class="ic-row"><span class="lbl">Kawalan Penghibah Semasa Hidup</span><span class="val gold">✓ Penuh</span></div>
+      <div class="ic-highlight">
+        <p>Status Hukum</p>
+        <div class="big">Bebas Dari Faraid</div>
+      </div>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Hibah+Hartanah+Rakyat+Trustee." class="ic-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+        Hubungi Desi Suriyani
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Kelebihan</div>
+  <h2 class="section-title">4 Kelebihan Utama Hibah Hartanah RTB</h2>
+  <p class="section-sub">Hibah adalah amalan sunat yang dianjurkan Islam — dapat memupuk kasih sayang dan mengeratkan hubungan kekeluargaan.</p>
+  <div class="kelebihan-grid">
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🌍</div>
+      <div>
+        <h4>Boleh Hibah kepada Sesiapa — Termasuk Bukan Muslim</h4>
+        <p>Berbeza dengan faraid, harta hibah boleh diberikan kepada sesiapa yang anda kehendaki tanpa mengira agama, termasuk individu bukan Muslim.</p>
+      </div>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">⚖️</div>
+      <div>
+        <h4>Tidak Tertakluk Pentadbiran Harta Pusaka</h4>
+        <p>Pemberian Hibah Amanah adalah bebas dari proses pusaka yang panjang. Tiada perlu tunggu mahkamah atau agensi pusaka untuk agih harta.</p>
+      </div>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🔑</div>
+      <div>
+        <h4>Penghibah Masih Berkuasa Penuh Semasa Hidup</h4>
+        <p>Anda masih menikmati semua manfaat harta tersebut semasa hidup — tinggal, sewakan, atau gunakan seperti biasa. Harta hanya berpindah milik selepas kematian.</p>
+      </div>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🕌</div>
+      <div>
+        <h4>Amalan Sunat yang Dianjurkan Islam</h4>
+        <p>Hibah adalah satu amalan mulia dalam Islam yang dapat mengeratkan silaturrahim dan mengelakkan pertelingkahan keluarga tentang pembahagian harta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow-section">
+  <div class="section-label">Proses</div>
+  <h2 class="section-title">Proses Hibah Hartanah RTB</h2>
+  <p class="section-sub">Mudah, selamat dan sah di sisi undang-undang Malaysia.</p>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">
+        <span>📞</span>
+        <div class="badge">1</div>
+      </div>
+      <h4>Hubungi Desi Suriyani</h4>
+      <p>Konsultasi percuma untuk kenalpasti hartanah yang ingin dihibahkan dan penerima yang dituju.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">
+        <span>📝</span>
+        <div class="badge">2</div>
+      </div>
+      <h4>Sediakan Surat Ikatan Amanah</h4>
+      <p>RTB menyediakan Surat Ikatan Amanah (SIA) yang memperincikan syarat-syarat hibah hartanah anda.</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">
+        <span>🏠</span>
+        <div class="badge">3</div>
+      </div>
+      <h4>Penerima Hibah Terima Harta</h4>
+      <p>Apabila tiba masanya, RTB memfasilitasi pemindahan milik hartanah kepada penerima hibah yang dilantik.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fi-section" id="fi">
+  <div class="section-label">Fi & Harga</div>
+  <h2 class="section-title">Kos Hibah Hartanah RTB</h2>
+  <div class="fi-grid">
+    <div class="fi-card">
+      <div class="fi-card-header"><h3>💼 Fi Pendaftaran RTB</h3></div>
+      <div class="fi-card-body">
+        <table class="fi-table">
+          <tr><th>Perkara</th><th>Jumlah</th></tr>
+          <tr><td>Fi Pendaftaran (sehingga 2 hartanah)</td><td>RM1,500</td></tr>
+          <tr><td>Hartanah ke-3 dan seterusnya</td><td>RM500 / hartanah</td></tr>
+          <tr><td>Fi Pentadbiran / Pelaksanaan</td><td>0.5%</td></tr>
+        </table>
+        <div class="fi-note">💡 Fi ini adalah bayaran kepada Rakyat Trustee Berhad untuk penyediaan dokumen Surat Ikatan Amanah dan pentadbiran hibah anda. Duti Setem kepada kerajaan dikenakan berasingan.</div>
+      </div>
+    </div>
+    <div class="fi-card">
+      <div class="fi-card-header"><h3>📊 Kadar Duti Setem Am</h3></div>
+      <div class="fi-card-body">
+        <table class="fi-table">
+          <tr><th>Nilai Hartanah</th><th>Kadar</th></tr>
+          <tr><td>RM100,000 pertama</td><td>1.00%</td></tr>
+          <tr><td>RM100,001 – RM500,000</td><td>2.00%</td></tr>
+          <tr><td>RM500,001 – RM1,000,000</td><td>3.00%</td></tr>
+          <tr><td>Melebihi RM1,000,001</td><td>4.00%</td></tr>
+        </table>
+        <div class="fi-note">⚠️ Kadar di atas adalah untuk penerima hibah am. Pengecualian duti setem tersedia untuk kategori tertentu — lihat di bawah.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="duti-section">
+  <div class="duti-full">
+    <div class="duti-header">
+      <h3>🏷️ Pengecualian Duti Setem Hibah Hartanah</h3>
+      <span class="badge-free">Jimat Ribuan Ringgit</span>
+    </div>
+    <div class="duti-body">
+      <table class="duti-table">
+        <thead><tr><th>Kategori Penerima</th><th>Pengecualian</th></tr></thead>
+        <tbody>
+          <tr class="exempt"><td>Suami kepada Isteri / Isteri kepada Suami</td><td>Pengecualian Penuh 100%</td></tr>
+          <tr><td>Ibu Bapa kepada Anak / Anak kepada Ibu Bapa</td><td>Pengecualian Penuh RM1 Juta Pertama, 50% lebih RM1 Juta</td></tr>
+          <tr><td>Anak Ertinya / Anak Sah Taraf / Anak Tiri / Anak Angkat</td><td>Pengecualian Penuh RM1 Juta Pertama, 50% lebih RM1 Juta</td></tr>
+          <tr><td>Datuk / Nenek kepada Cucu</td><td>Pengecualian Penuh RM1 Juta Pertama, 50% lebih RM1 Juta</td></tr>
+          <tr><td>Cucu kepada Datuk / Nenek</td><td>Pengecualian Penuh RM1 Juta Pertama, 50% lebih RM1 Juta</td></tr>
+          <tr><td>Penerima Lain (bukan kategori di atas)</td><td>Kadar Am (1%–4%)</td></tr>
+        </tbody>
+      </table>
+      <div class="exempt-list">
+        <h4>✦ Kategori Layak Pengecualian Penuh / 50%:</h4>
+        <div class="exempt-grid">
+          <div class="exempt-item">Suami / Isteri</div>
+          <div class="exempt-item">Ibu atau Bapa kepada Anak</div>
+          <div class="exempt-item">Anak kepada Ibu atau Bapa</div>
+          <div class="exempt-item">Datuk / Nenek kepada Cucu</div>
+          <div class="exempt-item">Cucu kepada Datuk / Nenek</div>
+          <div class="exempt-item">Anak Angkat / Anak Tiri</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;max-width:780px;margin:0 auto;padding-left:6%;padding-right:6%">
+  <div class="section-label">Soalan Lazim</div>
+  <h2 class="section-title">FAQ Hibah Hartanah</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Boleh saya tarik balik hibah selepas didaftarkan? <span class="arrow">▼</span></div>
+      <div class="faq-a">Bergantung kepada jenis hibah. Hibah Amanah RTB membolehkan penghibah mengekalkan kawalan penuh semasa hidup. Walau bagaimanapun, setelah hibah sempurna (qabd) berlaku, ia menjadi hak penerima. Sila dapatkan penjelasan lanjut daripada perunding anda.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apa yang berlaku kepada harta hibah jika penerima meninggal dahulu? <span class="arrow">▼</span></div>
+      <div class="faq-a">Anda boleh menetapkan benefisiari pengganti (substitusi) dalam Surat Ikatan Amanah. Jika tiada, RTB akan menasihati anda tentang langkah terbaik mengikut undang-undang semasa.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Adakah hibah hartanah perlu didaftarkan di Pejabat Tanah? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya. Selepas kematian penghibah, proses pindah milik hartanah perlu dilakukan di Pejabat Tanah yang berkenaan. RTB akan membantu proses ini melalui Surat Ikatan Amanah yang telah disediakan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Boleh saya hibahkan hartanah yang masih dalam pinjaman bank? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya, boleh — tetapi dengan syarat tertentu. Hibah hartanah berbeban (encumbered property) memerlukan persetujuan bank dan penerima hibah perlu meneruskan bayaran pinjaman. Kami akan bantu semak terma pinjaman anda.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Berapa banyak hartanah yang boleh saya hibahkan? <span class="arrow">▼</span></div>
+      <div class="faq-a">Tiada had untuk bilangan hartanah yang boleh dihibahkan. Fi pendaftaran RTB adalah RM1,500 untuk sehingga 2 hartanah, dan RM500 tambahan bagi setiap hartanah ketiga dan seterusnya.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div>
+    <h2>Lindungi Hartanah Anda Dengan Hibah Hari Ini</h2>
+    <p>Elak pertelingkahan pusaka. Konsultasi percuma bersama Desi Suriyani.</p>
+  </div>
+  <div class="cta-banner-btns">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Hibah+Hartanah+Rakyat+Trustee." class="btn-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+      WhatsApp Sekarang
+    </a>
+    <a href="tel:+60102228556" class="btn-secondary">📞 Telefon</a>
+  </div>
+</div>
+
+<footer>
+  <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/>
+  <p>© 2025 Desi Suriyani | Rakyat Trustee Berhad (202201016445)</p>
+  <a href="index.html">← Kembali ke Laman Utama</a>
+</footer>
+
+<a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Hibah+Hartanah." class="wa-float">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".faq-q").forEach(function(q) {
+    q.addEventListener("click", function() {
+      var item = this.parentElement;
+      var wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function(i){ i.classList.remove("open"); });
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+});
+</script>
+</body>
+</html>

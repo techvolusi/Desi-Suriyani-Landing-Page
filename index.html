@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Desi Suriyani – Perancangan Harta Islam | Rakyat Trustee Berhad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      /* LIGHTER THEME */
+      --navy: #1e6a9e;
+      --navy-dark: #175f8c;
+      --navy-deeper: #123a5a;
+      --cyan: #39d8f8;
+      --cyan-light: #85e8fb;
+      --cyan-dim: rgba(57,216,248,0.18);
+      --cyan-glow: rgba(57,216,248,0.4);
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.80);
+      --gold: #e8c55a;
+      --card-bg: rgba(30,106,158,0.50);
+      --border: rgba(57,216,248,0.28);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'DM Sans',sans-serif; background:#174f7a; color:var(--white); overflow-x:hidden; }
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#174f7a}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+
+/* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.1rem 6%;
+      background:rgba(18,58,90,0.92); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+      transition:padding 0.3s;
+    }
+    nav.scrolled { padding:0.7rem 6%; }
+    .nav-logo img { height:44px; }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--cyan); }
+    .nav-cta {
+      background:var(--cyan); color:var(--navy-deeper);
+      padding:0.55rem 1.4rem; border-radius:50px;
+      font-weight:600; font-size:0.88rem; text-decoration:none;
+      transition:all 0.25s; white-space:nowrap;
+      box-shadow:0 0 18px var(--cyan-glow);
+    }
+    .nav-cta:hover { background:var(--cyan-light); transform:translateY(-1px); box-shadow:0 0 28px var(--cyan-glow); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:24px; height:2px; background:var(--white); border-radius:2px; transition:all 0.3s; }
+
+/* HERO */
+    .hero {
+      min-height:100vh;
+      display:grid; grid-template-columns:1fr 1fr;
+      align-items:center; gap:3rem;
+      padding:8rem 6% 5rem;
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg, #1e6a9e 0%, #174f7a 50%, #123a5a 100%);
+    }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background: radial-gradient(ellipse 80% 70% at 70% 50%, rgba(30,106,158,0.7) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 10% 80%, rgba(57,216,248,0.12) 0%, transparent 60%);
+    }
+    .hero-grid-lines {
+      position:absolute; inset:0; z-index:0; overflow:hidden; opacity:0.07;
+      background-image: linear-gradient(var(--cyan) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--cyan) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-orb {
+      position:absolute; width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle, rgba(57,216,248,0.18) 0%, transparent 70%);
+      right:-100px; top:50%; transform:translateY(-50%); z-index:0;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:translateY(-50%) scale(1);opacity:0.7} 50%{transform:translateY(-50%) scale(1.1);opacity:1} }
+
+.hero-content { position:relative; z-index:1; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:rgba(57,216,248,0.18); border:1px solid rgba(57,216,248,0.4);
+      padding:0.4rem 1rem; border-radius:50px;
+      font-size:0.78rem; font-weight:600; color:var(--cyan);
+      letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content:'✦'; font-size:0.7rem; }
+
+.hero h1 {
+      font-family:'Playfair Display', serif;
+      font-size:clamp(2.4rem, 5vw, 3.6rem);
+      line-height:1.12; font-weight:900;
+      margin-bottom:1.5rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 em { font-style:italic; color:var(--cyan); }
+    .hero h1 .underline-gold { position:relative; display:inline-block; }
+    .hero h1 .underline-gold::after {
+      content:''; position:absolute; bottom:-4px; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--gold), transparent); border-radius:2px;
+    }
+
+.hero-stat-pill {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      background:rgba(232,197,90,0.18); border:1px solid rgba(232,197,90,0.4);
+      padding:0.5rem 1.1rem; border-radius:50px;
+      font-size:0.82rem; color:var(--gold); font-weight:500;
+      margin-bottom:1.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-stat-pill strong { font-size:1rem; font-weight:700; }
+
+.hero p {
+      font-size:1.05rem; line-height:1.75; color:var(--muted);
+      max-width:480px; margin-bottom:2.2rem;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; animation: fadeUp 0.7s 0.4s ease both; }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      background:var(--cyan); color:var(--navy-deeper);
+      padding:0.85rem 2rem; border-radius:50px;
+      font-weight:700; font-size:0.95rem; text-decoration:none;
+      box-shadow:0 0 30px var(--cyan-glow); transition:all 0.25s;
+    }
+    .btn-primary:hover { background:var(--cyan-light); transform:translateY(-2px); box-shadow:0 0 45px var(--cyan-glow); }
+    .btn-secondary {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      border:1.5px solid rgba(57,216,248,0.4); color:var(--white);
+      padding:0.85rem 2rem; border-radius:50px;
+      font-weight:500; font-size:0.95rem; text-decoration:none; transition:all 0.25s;
+    }
+    .btn-secondary:hover { border-color:var(--cyan); color:var(--cyan); background:var(--cyan-dim); }
+
+.hero-visual { position:relative; z-index:1; display:flex; justify-content:center; animation: fadeUp 0.8s 0.2s ease both; }
+    .hero-card-float {
+      background:rgba(30,106,158,0.55); border:1px solid rgba(57,216,248,0.32);
+      backdrop-filter:blur(12px); border-radius:24px;
+      padding:2.5rem; max-width:340px; width:100%;
+      box-shadow:0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(57,216,248,0.1);
+      position:relative; overflow:hidden;
+    }
+    .hero-card-float::before {
+      content:''; position:absolute; top:-60px; right:-60px;
+      width:180px; height:180px; border-radius:50%;
+      background:radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+    }
+    .card-avatar {
+      width:80px; height:80px; border-radius:50%;
+      background:linear-gradient(135deg, var(--navy), var(--cyan));
+      margin-bottom:1rem; border:3px solid var(--cyan);
+      overflow:hidden; box-shadow:0 0 16px var(--cyan-glow); flex-shrink:0;
+    }
+    .card-name { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; margin-bottom:0.2rem; }
+    .card-title { font-size:0.8rem; color:var(--cyan); font-weight:500; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:1.2rem; }
+    .card-divider { height:1px; background:rgba(57,216,248,0.3); margin-bottom:1.2rem; }
+    .card-creds { display:flex; flex-direction:column; gap:0.6rem; }
+    .cred-item { display:flex; align-items:center; gap:0.6rem; font-size:0.83rem; color:var(--muted); }
+    .cred-icon { width:26px; height:26px; border-radius:6px; background:rgba(57,216,248,0.2); display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; }
+    .badge-verified {
+      position:absolute; bottom:1.5rem; right:1.5rem;
+      background:linear-gradient(135deg, var(--gold), #f5d878);
+      color:var(--navy-deeper); padding:0.35rem 0.8rem;
+      border-radius:50px; font-size:0.72rem; font-weight:700; letter-spacing:0.05em;
+    }
+
+/* SECTIONS */
+    .section { padding:6rem 6%; background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%); }
+    .section-label {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      font-size:0.75rem; font-weight:600; color:var(--cyan);
+      text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem;
+    }
+    .section-label::before, .section-label::after { content:''; flex:1; height:1px; background:rgba(57,216,248,0.3); min-width:30px; }
+    .section-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight:700; line-height:1.2; margin-bottom:1rem; text-align:center;
+    }
+    .section-subtitle { color:var(--muted); font-size:1rem; line-height:1.7; text-align:center; max-width:580px; margin:0 auto 3.5rem; }
+
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .service-card {
+      background:rgba(30,106,158,0.55); border:1px solid rgba(57,216,248,0.25);
+      border-radius:20px; padding:2rem;
+      transition:all 0.3s; cursor:pointer; position:relative; overflow:hidden;
+    }
+    .service-card::before {
+      content:''; position:absolute; inset:0; opacity:0;
+      background:linear-gradient(135deg, rgba(57,216,248,0.15), transparent);
+      transition:opacity 0.3s; pointer-events:none;
+    }
+    .service-card:hover { transform:translateY(-6px); border-color:rgba(57,216,248,0.5); box-shadow:0 20px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(57,216,248,0.2); }
+    .service-card:hover::before { opacity:1; }
+    .service-icon {
+      width:52px; height:52px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(30,106,158,0.8), rgba(57,216,248,0.2));
+      border:1px solid rgba(57,216,248,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; margin-bottom:1.2rem;
+    }
+    .service-card h3 { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:0.5rem; }
+    .service-card .price { font-size:0.78rem; color:var(--gold); font-weight:600; margin-bottom:0.8rem; }
+    .service-card p { font-size:0.87rem; color:var(--muted); line-height:1.65; margin-bottom:1.2rem; }
+    .service-link { font-size:0.83rem; color:var(--cyan); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem; transition:gap 0.2s; position:relative; z-index:2; }
+    .service-link:hover { gap:0.6rem; }
+
+/* STATS */
+    .stats-section {
+      padding:5rem 6%;
+      background:linear-gradient(135deg, rgba(30,106,158,0.7), rgba(18,58,90,0.9));
+      border-top:1px solid rgba(57,216,248,0.25); border-bottom:1px solid rgba(57,216,248,0.25);
+      position:relative; overflow:hidden;
+    }
+    .stats-section::before {
+      content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:600px; height:600px; border-radius:50%;
+      background:radial-gradient(circle, rgba(57,216,248,0.1) 0%, transparent 70%); pointer-events:none;
+    }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; position:relative; z-index:1; }
+    .stat-item { text-align:center; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4vw,3.2rem); font-weight:900; color:var(--cyan); line-height:1; margin-bottom:0.4rem; }
+    .stat-num span { font-size:0.6em; }
+    .stat-label { font-size:0.85rem; color:var(--muted); font-weight:400; line-height:1.4; }
+    .stat-divider { width:40px; height:2px; background:linear-gradient(90deg, var(--cyan), transparent); margin:0.7rem auto; }
+
+/* ABOUT */
+    .about-section {
+      padding:6rem 6%;
+      display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+      background:linear-gradient(135deg, #174f7a 0%, #1e6a9e 100%);
+    }
+    .about-image-wrap { position:relative; }
+
+/* GAMBAR SEBENAR */
+    .about-real-img {
+      width:100%; aspect-ratio:3/4;
+      border-radius:24px;
+      object-fit:cover; object-position:top center;
+      border:2px solid rgba(57,216,248,0.35);
+      box-shadow:0 24px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(57,216,248,0.12);
+      display:block;
+    }
+
+.about-float-badge {
+      position:absolute; bottom:-20px; right:-20px;
+      background:rgba(23,79,122,0.95); border:1px solid rgba(57,216,248,0.3);
+      border-radius:16px; padding:1rem 1.4rem;
+      backdrop-filter:blur(10px); box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+    .about-float-badge .num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--cyan); }
+    .about-float-badge .lbl { font-size:0.75rem; color:var(--muted); }
+    .about-exp-tag {
+      position:absolute; top:-15px; left:20px;
+      background:linear-gradient(135deg,var(--gold),#f5d878);
+      color:var(--navy-deeper); padding:0.4rem 1rem;
+      border-radius:50px; font-size:0.75rem; font-weight:700;
+    }
+    .about-content .section-label { justify-content:flex-start; }
+    .about-content .section-label::after { display:none; }
+    .about-content h2 { font-family:'Playfair Display',serif; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:700; line-height:1.2; margin-bottom:1rem; }
+    .about-content p { color:var(--muted); line-height:1.8; margin-bottom:1.5rem; font-size:0.95rem; }
+    .about-checks { display:flex; flex-direction:column; gap:0.85rem; margin-bottom:2rem; }
+    .check-item { display:flex; align-items:flex-start; gap:0.7rem; font-size:0.9rem; line-height:1.5; }
+    .check-icon { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg, var(--cyan), var(--navy)); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; font-size:0.7rem; }
+
+/* AGENT ACHIEVEMENTS */
+    .agent-achievements {
+      background:rgba(30,106,158,0.5); border:1px solid rgba(57,216,248,0.28);
+      border-radius:18px; padding:1.4rem 1.6rem; margin-bottom:2rem;
+    }
+    .achieve-title { font-size:0.8rem; font-weight:600; color:var(--cyan); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:1.1rem; }
+    .achieve-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; }
+    .achieve-item { text-align:center; padding:0.6rem 0.3rem; }
+    .achieve-num { font-family:"Playfair Display",serif; font-size:1.6rem; font-weight:900; color:var(--white); line-height:1; margin-bottom:0.3rem; }
+    .achieve-num span { font-size:0.75em; color:var(--cyan); }
+    .achieve-lbl { font-size:0.72rem; color:var(--muted); line-height:1.3; }
+
+/* GALLERY */
+    .gallery-section {
+      padding:6rem 6%;
+      background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%);
+    }
+    .gallery-section .section-label { justify-content:center; }
+    .slider-wrapper {
+      position:relative; overflow:hidden; border-radius:24px;
+      border:1px solid rgba(57,216,248,0.3);
+      box-shadow:0 30px 80px rgba(0,0,0,0.3);
+      aspect-ratio:16/7; background:rgba(30,106,158,0.5);
+    }
+    .slider-track { display:flex; width:400%; height:100%; transition:transform 0.7s cubic-bezier(0.77,0,0.175,1); }
+    .slide { width:25%; height:100%; flex-shrink:0; position:relative; overflow:hidden; }
+    .slide img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 6s ease; }
+    .slider-wrapper:hover .slide img { transform:scale(1.04); }
+    .slide-overlay { position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(18,58,90,0.88) 100%); }
+    .slide-caption { position:absolute; bottom:2rem; left:2.5rem; right:2.5rem; z-index:2; }
+    .slide-caption h4 { font-family:'Playfair Display',serif; font-size:clamp(1rem,2vw,1.4rem); font-weight:700; margin-bottom:0.3rem; }
+    .slide-caption p { font-size:0.85rem; color:rgba(255,255,255,0.75); }
+    .slide-badge { display:inline-flex; align-items:center; gap:0.4rem; background:var(--cyan); color:var(--navy-deeper); padding:0.3rem 0.8rem; border-radius:50px; font-size:0.72rem; font-weight:700; margin-bottom:0.7rem; }
+    .slider-dots { display:flex; justify-content:center; gap:0.6rem; margin-top:1.5rem; }
+    .dot { width:8px; height:8px; border-radius:50%; background:rgba(57,216,248,0.3); border:none; cursor:pointer; transition:all 0.3s; padding:0; }
+    .dot.active { background:var(--cyan); width:28px; border-radius:4px; box-shadow:0 0 10px var(--cyan-glow); }
+    .slider-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:46px; height:46px; border-radius:50%;
+      background:rgba(18,58,90,0.85); border:1px solid rgba(57,216,248,0.3);
+      color:var(--white); font-size:1.1rem;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; z-index:10; transition:all 0.25s; backdrop-filter:blur(8px);
+    }
+    .slider-arrow:hover { background:var(--cyan); color:var(--navy-deeper); border-color:var(--cyan); }
+    .slider-arrow.prev { left:1.2rem; }
+    .slider-arrow.next { right:1.2rem; }
+    .slide-counter { position:absolute; top:1.2rem; right:1.5rem; z-index:10; background:rgba(18,58,90,0.8); border:1px solid rgba(57,216,248,0.3); backdrop-filter:blur(8px); padding:0.3rem 0.9rem; border-radius:50px; font-size:0.78rem; color:var(--muted); }
+    .slide-counter span { color:var(--cyan); font-weight:700; }
+
+/* PRICING */
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:1.5rem; }
+    .pricing-card {
+      background:rgba(30,106,158,0.55); border:1px solid rgba(57,216,248,0.25);
+      border-radius:20px; padding:2rem; position:relative; overflow:hidden; transition:transform 0.3s;
+    }
+    .pricing-card:hover { transform:translateY(-6px); }
+    .pricing-card.featured {
+      border-color:rgba(57,216,248,0.55);
+      background:linear-gradient(145deg, rgba(30,106,158,0.7), rgba(57,216,248,0.12));
+      box-shadow:0 0 40px rgba(57,216,248,0.15);
+    }
+    .pricing-badge { position:absolute; top:1rem; right:1rem; background:var(--cyan); color:var(--navy-deeper); font-size:0.7rem; font-weight:700; padding:0.25rem 0.7rem; border-radius:50px; }
+    .pricing-icon { font-size:2rem; margin-bottom:0.8rem; }
+    .pricing-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; margin-bottom:0.5rem; }
+    .pricing-amount { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--cyan); line-height:1; margin-bottom:0.3rem; }
+    .pricing-amount span { font-size:0.9rem; color:var(--muted); font-family:'DM Sans',sans-serif; font-weight:400; }
+    .pricing-sub { font-size:0.78rem; color:var(--muted); margin-bottom:1.2rem; }
+    .pricing-features { list-style:none; display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem; }
+    .pricing-features li { font-size:0.85rem; color:rgba(255,255,255,0.92); }
+    .pricing-note { background:rgba(232,197,90,0.12); border:1px solid rgba(232,197,90,0.3); border-radius:14px; padding:1.1rem 1.5rem; font-size:0.88rem; color:rgba(255,255,255,0.92); line-height:1.6; }
+    @media(max-width:1024px){ .pricing-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:768px){ .pricing-grid { grid-template-columns:1fr; } }
+
+/* STEPS */
+    .steps-section { padding:6rem 6%; background:linear-gradient(180deg, #174f7a 0%, #1e6a9e 100%); }
+    .steps-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; position:relative; }
+    .steps-grid::before { content:''; position:absolute; top:40px; left:12.5%; right:12.5%; height:1px; background:linear-gradient(90deg, transparent, var(--cyan), var(--cyan), var(--cyan), transparent); opacity:0.3; }
+    .step-card { text-align:center; padding:2rem 1.5rem; position:relative; }
+    .step-num { width:80px; height:80px; border-radius:50%; margin:0 auto 1.2rem; background:rgba(30,106,158,0.6); border:1px solid rgba(57,216,248,0.3); display:flex; align-items:center; justify-content:center; position:relative; z-index:1; }
+    .step-num::before { content:attr(data-num); position:absolute; top:-10px; right:-10px; width:26px; height:26px; border-radius:50%; background:var(--cyan); color:var(--navy-deeper); font-size:0.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .step-emoji { font-size:1.8rem; }
+    .step-card h4 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
+    .step-card p { font-size:0.83rem; color:var(--muted); line-height:1.6; }
+
+/* TESTIMONIALS */
+    .testimonials-section { padding:6rem 6%; background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%); }
+    .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .testimonial-card { background:rgba(30,106,158,0.55); border:1px solid rgba(57,216,248,0.25); border-radius:20px; padding:1.8rem; transition:transform 0.3s; }
+    .testimonial-card:hover { transform:translateY(-4px); }
+    .stars { color:var(--gold); font-size:0.9rem; margin-bottom:1rem; letter-spacing:2px; }
+    .testimonial-card blockquote { font-size:0.9rem; color:var(--muted); line-height:1.7; margin-bottom:1.5rem; font-style:italic; }
+    .testimonial-card blockquote::before { content:'\201C'; font-size:2rem; color:var(--cyan); line-height:0; vertical-align:-0.5rem; margin-right:2px; font-family:'Playfair Display',serif; }
+    .t-author { display:flex; align-items:center; gap:0.8rem; }
+    .t-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--navy),var(--cyan)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; }
+    .t-name { font-weight:600; font-size:0.88rem; }
+    .t-loc { font-size:0.75rem; color:var(--muted); }
+
+/* CTA BANNER */
+    .cta-banner {
+      margin:0 6% 5rem;
+      background:linear-gradient(135deg, #1e6a9e 0%, rgba(57,216,248,0.2) 100%);
+      border:1px solid rgba(57,216,248,0.4); border-radius:28px; padding:4rem 5%;
+      display:flex; align-items:center; justify-content:space-between; gap:2rem;
+      position:relative; overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(57,216,248,0.25);
+    }
+    .cta-banner::before { content:''; position:absolute; right:-80px; top:50%; transform:translateY(-50%); width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%); }
+    .cta-banner h2 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; margin-bottom:0.6rem; }
+    .cta-banner p { color:var(--muted); font-size:0.95rem; }
+    .cta-banner-actions { display:flex; gap:1rem; flex-shrink:0; position:relative; z-index:1; }
+
+/* FOOTER */
+    footer { background:rgba(10,28,44,0.98); border-top:1px solid rgba(57,216,248,0.2); padding:4rem 6% 2rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+    .footer-brand img { height:48px; margin-bottom:1rem; }
+    .footer-brand p { font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem; }
+    .footer-socials { display:flex; gap:0.7rem; }
+    .social-btn { width:36px; height:36px; border-radius:10px; background:rgba(30,106,158,0.45); border:1px solid rgba(57,216,248,0.25); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:0.9rem; transition:all 0.2s; color:var(--muted); }
+    .social-btn:hover { border-color:var(--cyan); color:var(--cyan); background:var(--cyan-dim); }
+    .footer-col h4 { font-weight:600; font-size:0.9rem; color:var(--white); margin-bottom:1.2rem; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+    .footer-col ul li a { font-size:0.85rem; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+    .footer-col ul li a:hover { color:var(--cyan); }
+    .footer-contact-item { display:flex; gap:0.6rem; font-size:0.85rem; color:var(--muted); margin-bottom:0.7rem; align-items:flex-start; }
+    .footer-bottom { border-top:1px solid rgba(57,216,248,0.15); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom p { font-size:0.78rem; color:rgba(255,255,255,0.4); }
+    .disclaimer { font-size:0.75rem; color:rgba(255,255,255,0.4); line-height:1.6; margin-bottom:1.5rem; padding:1rem 1.5rem; background:rgba(255,255,255,0.05); border-radius:10px; border-left:2px solid rgba(57,216,248,0.3); }
+
+.btn-wa-green { display:inline-flex; align-items:center; gap:0.6rem; background:#25D366; color:#fff; padding:0.85rem 2rem; border-radius:50px; font-weight:700; font-size:0.95rem; text-decoration:none; box-shadow:0 0 24px rgba(37,211,102,0.45); transition:all 0.25s; }
+    .btn-wa-green:hover { background:#20c05a; transform:translateY(-2px); box-shadow:0 0 36px rgba(37,211,102,0.6); }
+
+/* FLOATING WA */
+    .wa-float { position:fixed; bottom:2rem; right:2rem; z-index:500; width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg, #25D366, #128C7E); display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.5); transition:all 0.3s; animation:floatBounce 3s ease-in-out infinite; }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.7); }
+    @keyframes floatBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+/* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:1; transform:translateY(0); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.animate { opacity:0; transform:translateY(30px); }
+    .reveal.animate.visible { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+    @media(max-width:1024px){
+      .services-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr)}
+      .stats-grid{grid-template-columns:repeat(2,1fr); gap:2rem}
+      .footer-grid{grid-template-columns:1fr 1fr; gap:2rem}
+      .steps-grid{grid-template-columns:repeat(2,1fr)}
+      .steps-grid::before{display:none}
+    }
+    @media(max-width:768px){
+      .hero{grid-template-columns:1fr; padding:7rem 5% 4rem; text-align:center}
+      .hero p{max-width:100%}
+      .hero-ctas{justify-content:center}
+      .hero-visual{display:none}
+      .about-section{grid-template-columns:1fr; gap:3rem}
+      .cta-banner{flex-direction:column; text-align:center; margin:0 4% 4rem}
+      .cta-banner-actions{flex-direction:column; width:100%}
+      .nav-links,.nav-cta-wrap{display:none}
+      .hamburger{display:flex}
+      .services-grid,.testimonials-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#perkhidmatan">Perkhidmatan</a></li>
+    <li><a href="#tentang">Tentang Saya</a></li>
+    <li><a href="#proses">Proses</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#hubungi">Hubungi</a></li>
+  </ul>
+  <div class="nav-cta-wrap">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+buat+konsultasi+percuma+perancangan+harta+bersama+Desi+Suriyani." class="nav-cta">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="16" height="16" style="vertical-align:middle;margin-right:6px">
+        <path fill="#25D366" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/>
+        <path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/>
+      </svg>Konsultasi Percuma</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Perunding Pewarisan Harta Islam Bertauliah</div>
+    <h1>
+      <span class="underline-gold">Rancang Harta,</span><br/>
+      <em>Waris Bahagia,</em><br/>
+      Masa Depan Terjamin
+    </h1>
+    <div class="hero-stat-pill">
+      ⚠️ Lebih <strong>RM90 Bilion</strong> harta pusaka di Malaysia masih <strong>beku & tidak dituntut</strong>
+    </div>
+    <p>Jangan biarkan harta anda menjadi punca pertikaian keluarga. Dengan perancangan pewarisan yang betul, waris anda akan terlindungi — patuh Syariah & selari undang-undang Malaysia.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/60102228556?text=Assalamualaikum+Desi%2C+saya+ingin+tahu+lebih+lanjut+tentang+perancangan+harta+pusaka." class="btn-primary">📲 Hubungi Saya Sekarang</a>
+      <a href="#perkhidmatan" class="btn-secondary">Lihat Perkhidmatan →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-float">
+      <div class="card-avatar">
+        <img src="https://arleta.site/interactivelink/2458/Prof-Pic.jpeg" alt="Desi Suriyani" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>
+      </div>
+      <div class="card-name">Desi Suriyani</div>
+      <div class="card-title">Perunding Pewarisan Harta Islam</div>
+      <div class="card-divider"></div>
+      <div class="card-creds">
+        <div class="cred-item"><div class="cred-icon">🏛️</div> Rakyat Trustee Berhad</div>
+        <div class="cred-item"><div class="cred-icon">📜</div> Perunding Perwarisan</div>
+        <div class="cred-item"><div class="cred-icon">⚖️</div> Patuh Syariah & Sivil</div>
+        <div class="cred-item"><div class="cred-icon">📍</div> Seluruh Malaysia</div>
+      </div>
+      <div class="badge-verified">✓ BERTAULIAH</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="perkhidmatan">
+  <div class="section-label">Perkhidmatan</div>
+  <h2 class="section-title reveal">Solusi Lengkap Pewarisan Harta Anda</h2>
+  <p class="section-subtitle reveal">Kami menyediakan pelbagai perkhidmatan pewarisan harta yang komprehensif, patuh Syariah dan selari dengan undang-undang Malaysia.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">📋</div>
+      <h3>Wasiat</h3>
+      <div class="price">Bermula dari RM400</div>
+      <p>Dokumen wasiat untuk pembahagian harta dan pelantikan wasi bagi menguruskan pusaka anda mengikut kehendak anda.</p>
+      <a href="wasiatdigital.html" class="service-link">Ketahui Lebih →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏠</div>
+      <h3>Hibah Harta</h3>
+      <div class="price">Bermula dari RM2,100</div>
+      <p>Agihkan aset anda mengikut kehendak sendiri. Harta yang dihibahkan dikecualikan daripada pembahagian faraid.</p>
+      <a href="hibahharta.html" class="service-link">Ketahui Lebih →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚖️</div>
+      <h3>Tuntutan Pusaka</h3>
+      <div class="price">Hubungi untuk harga</div>
+      <p>Pengurusan pusaka di Pejabat Pusaka Kecil dan Mahkamah Tinggi Sivil dengan kepakaran undang-undang.</p>
+      <a href="pentadbiranpusaka.html" class="service-link">Ketahui Lebih →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🛡️</div>
+      <h3>Amanah iPusaka</h3>
+      <div class="price">Caruman dari RM65/bulan</div>
+      <p>Tabung Amanah iPusaka memastikan harta anda diuruskan dengan kos menjimatkan dan PERCUMA kepada waris.</p>
+      <a href="ipusaka.html" class="service-link">Ketahui Lebih →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💡</div>
+      <h3>Khidmat Nasihat</h3>
+      <div class="price">Konsultasi Percuma</div>
+      <p>Nasihat pewarisan yang patuh syariah dan selari undang-undang. Kami pastikan hasrat anda terlaksana dengan betul.</p>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum+Desi%2C+saya+ingin+tahu+lebih+lanjut+tentang+perancangan+harta+pusaka." class="service-link">Ketahui Lebih →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌟</div>
+      <h3>Peluang Kerjaya</h3>
+      <div class="price">Jana Pendapatan Sambil Beramal</div>
+      <p>Menjadi Perunding Perwarisan Islam — bantu masyarakat rancang harta mereka sambil menambah saham akhirat anda.</p>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Peluang+Kerjaya." class="service-link">Ketahui Lebih →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="7" data-suffix=" Produk">0</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Produk Pewarisan<br/>Komprehensif</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="400" data-suffix="+">0</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Pengesahan Hibah<br/>100% Kejayaan</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="500" data-suffix="+">0</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Kes Pusaka<br/>Berjaya Diselesaikan</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="90" data-suffix="k+">0</div>
+      <div class="stat-divider"></div>
+      <div class="stat-label">Pelanggan<br/>Mempercayai Kami</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="tentang">
+  <div class="about-image-wrap reveal">
+    <!-- GAMBAR HERO SEBENAR — gantikan placeholder -->
+    <img
+      src="https://arleta.site/interactivelink/2458/HERO.jpeg"
+      alt="Desi Suriyani – Perunding Pewarisan Harta Islam"
+      class="about-real-img"
+    />
+    <div class="about-exp-tag">✦ Perunding Perwarisan Islam</div>
+    <div class="about-float-badge">
+      <div class="num">4+</div>
+      <div class="lbl">Tahun Pengalaman</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-label">Kenapa Pilih Saya</div>
+    <h2 class="reveal">Kepakaran & Amanah Yang Anda Percayai</h2>
+    <p class="reveal"><strong>Desi Suriyani</strong> ialah Perunding Pewarisan Harta Islam Bertauliah Rakyat Trustee Berhad dengan lebih 4 tahun pengalaman membantu individu dan keluarga merancang pewarisan harta.</p>
+    <p class="reveal">Beliau percaya perancangan harta bukan sekadar soal pembahagian harta — ia tentang memberi ketenangan dan memastikan legasi anda terus memberi manfaat kepada generasi seterusnya.</p>
+    <div class="about-checks reveal">
+      <div class="check-item"><div class="check-icon">✓</div><span>Pastikan harta anda diwariskan dengan mudah dan teratur, tanpa sebarang pertikaian</span></div>
+      <div class="check-item"><div class="check-icon">✓</div><span>Lindungi waris anda daripada tekanan emosi akibat pertikaian pembahagian harta</span></div>
+      <div class="check-item"><div class="check-icon">✓</div><span>Perancangan pewarisan harta yang patuh hukum Syarak dan undang-undang Malaysia</span></div>
+      <div class="check-item"><div class="check-icon">✓</div><span>Di bawah Rakyat Trustee Berhad — syarikat amanah patuh Syariah terpercaya</span></div>
+    </div>
+    <div class="agent-achievements reveal">
+      <div class="achieve-title">🏆 Pencapaian Peribadi</div>
+      <div class="achieve-grid">
+        <div class="achieve-item">
+          <div class="achieve-num">50<span>+</span></div>
+          <div class="achieve-lbl">Kes Diselesaikan</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-num">100<span>%</span></div>
+          <div class="achieve-lbl">Kepuasan Pelanggan</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-num">4<span>+ Thn</span></div>
+          <div class="achieve-lbl">Pengalaman Aktif</div>
+        </div>
+        <div class="achieve-item">
+          <div class="achieve-num">3<span> Negeri</span></div>
+          <div class="achieve-lbl">Kawasan Diliputi</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/60102228556?text=Assalamualaikum+Desi%2C+saya+ingin+buat+konsultasi+percuma+perancangan+harta+pusaka." class="btn-primary reveal">📲 Buat Konsultasi Percuma</a>
+  </div>
+</section>
+
+<!-- ACHIEVEMENT GALLERY -->
+<section class="gallery-section">
+  <div class="section-label">Pencapaian Kami</div>
+  <h2 class="section-title" style="margin-bottom:0.8rem;">Bukti Nyata Kepercayaan Pelanggan</h2>
+  <p class="section-subtitle" style="margin-bottom:2.5rem;">Setiap gambar menceritakan kisah kejayaan pelanggan yang telah mempercayai perkhidmatan kami.</p>
+  <div class="slider-wrapper" id="achieveSlider">
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide">
+        <img src="https://arleta.site/interactivelink/2458/Graduate.jpeg" alt="Achievement 1"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-badge">✦ Pencapaian</div>
+          <h4>Majlis Graduasi</h4>
+          <p>Majlis graduasi sebagai Perunding Perwarisan Bertauliah</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://arleta.site/interactivelink/2458/convo.jpeg" alt="Achievement 2"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-badge">✦ Pencapaian</div>
+          <h4>Majlis Graduasi</h4>
+          <p>Majlis graduasi sebagai Perunding Perwarisan Bertauliah</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://arleta.site/interactivelink/2458/Award.jpeg" alt="Achievement 3"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-badge">✦ Pencapaian</div>
+          <h4>Majlis Anugerah</h4>
+          <p>Anugerah pencapaian cemerlang sebagai Perunding Bertauliah</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://arleta.site/interactivelink/2458/award-2.jpeg" alt="Achievement 4"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-caption">
+          <div class="slide-badge">✦ Pencapaian</div>
+          <h4>Majlis Anugerah</h4>
+          <p>Anugerah pencapaian cemerlang sebagai Perunding Bertauliah</p>
+        </div>
+      </div>
+    </div>
+    <button class="slider-arrow prev" onclick="slideMove(-1)">←</button>
+    <button class="slider-arrow next" onclick="slideMove(1)">→</button>
+    <div class="slide-counter"><span id="slideNum">1</span> / 4</div>
+  </div>
+  <div class="slider-dots" id="sliderDots">
+    <button class="dot active" onclick="slideTo(0)"></button>
+    <button class="dot" onclick="slideTo(1)"></button>
+    <button class="dot" onclick="slideTo(2)"></button>
+    <button class="dot" onclick="slideTo(3)"></button>
+  </div>
+</section>
+
+<!-- PRICING TABLE -->
+<section class="section" id="harga" style="padding-top:0;">
+  <div class="section-label">Harga & Pakej</div>
+  <h2 class="section-title reveal">Pelaburan Kecil, Perlindungan Besar</h2>
+  <p class="section-subtitle reveal">Semua produk Rakyat Trustee Berhad direka mampu milik untuk semua lapisan masyarakat.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal featured">
+      <div class="pricing-badge">Paling Popular</div>
+      <div class="pricing-icon">🛡️</div>
+      <h3>Amanah i-Pusaka</h3>
+      <div class="pricing-amount">RM20<span>/bulan</span></div>
+      <div class="pricing-sub">Tabung Amanah sehingga RM200,000</div>
+      <ul class="pricing-features">
+        <li>✓ Kos Urus Pusaka Percuma</li>
+        <li>✓ Tiada Pemeriksaan Kesihatan</li>
+        <li>✓ Umur Penyertaan hingga 79 Thn</li>
+        <li>✓ Pengecualian Cukai Pendapatan</li>
+        <li>✓ Manfaat Kematian & OKU</li>
+      </ul>
+      <a href="ipusaka.html" class="btn-primary" style="width:100%;justify-content:center;">Daftar Sekarang</a>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-icon">📜</div>
+      <h3>Wasiat Digital</h3>
+      <div class="pricing-amount">RM500<span> seumur hidup</span></div>
+      <div class="pricing-sub">atau Kombo RM10/bulan</div>
+      <ul class="pricing-features">
+        <li>✓ Pelantikan Wasi (RTB)</li>
+        <li>✓ Senarai Waris & Harta</li>
+        <li>✓ Hutang-Piutang Didokumen</li>
+        <li>✓ Fi Pindaan Percuma</li>
+        <li>✓ Fi Pentadbiran 1.8%</li>
+      </ul>
+      <a href="wasiatdigital.html" class="btn-secondary" style="width:100%;justify-content:center;">Tanya Sekarang</a>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-icon">🏠</div>
+      <h3>Hibah Hartanah</h3>
+      <div class="pricing-amount">RM1,500<span> (maks 2 hartanah)</span></div>
+      <div class="pricing-sub">+ RM500 setiap hartanah seterusnya</div>
+      <ul class="pricing-features">
+        <li>✓ Bebas Faraid</li>
+        <li>✓ Boleh Hibah ke Bukan Muslim</li>
+        <li>✓ Penghibah Kekal Berkuasa</li>
+        <li>✓ Fi Pentadbiran 0.5%</li>
+        <li>✓ Pengecualian Duti Setem</li>
+      </ul>
+      <a href="hibahharta.html" class="btn-secondary" style="width:100%;justify-content:center;">Tanya Sekarang</a>
+    </div>
+  </div>
+  <div class="pricing-note reveal">
+    💡 <strong>Pakej Kombo Terbaik:</strong> Wasiat RM10 + Amanah i-Pusaka = <strong>RM70/bulan</strong> sahaja. Termasuk manfaat kematian & hilang upaya sehingga <strong>RM60,000</strong>.
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+tentang+Pakej+Kombo+Wasiat+%2B+Amanah+i-Pusaka+RM70+sebulan." style="color:var(--cyan);font-weight:600;margin-left:0.5rem;">Ketahui lebih →</a>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-section" id="proses">
+  <div class="section-label">Proses Mudah</div>
+  <h2 class="section-title reveal">Merancang Harta Kini Mudah!</h2>
+  <p class="section-subtitle reveal">Hanya 4 langkah mudah untuk memulakan perancangan pewarisan harta anda bersama kami.</p>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num" data-num="1"><span class="step-emoji">📞</span></div>
+      <h4>Hubungi Desi Suriyani</h4>
+      <p>WhatsApp atau telefon untuk sesi konsultasi percuma. Tiada komitmen diperlukan.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num" data-num="2"><span class="step-emoji">🗣️</span></div>
+      <h4>Analisa Keperluan Anda</h4>
+      <p>Kami kenalpasti produk terbaik — Wasiat, Amanah i-Pusaka, Hibah Hartanah atau Amanah Takaful.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num" data-num="3"><span class="step-emoji">📄</span></div>
+      <h4>Tandatangan Dokumen</h4>
+      <p>Dokumen disediakan oleh Rakyat Trustee Berhad. Sah di sisi undang-undang Malaysia & patuh Syariah.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num" data-num="4"><span class="step-emoji">🛡️</span></div>
+      <h4>Harta Terlindungi Sepenuhnya</h4>
+      <p>Waris anda dilindungi. RTB akan uruskan proses pentadbiran pusaka kelak tanpa bebankan keluarga anda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimoni">
+  <div class="section-label">Testimoni</div>
+  <h2 class="section-title reveal">Pengalaman Mereka, Inspirasi Untuk Anda</h2>
+  <p class="section-subtitle reveal">Kepercayaan pelanggan adalah bukti terbaik komitmen kami terhadap perkhidmatan yang berkualiti.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>Sangat terima kasih kepada Kak Desi. Proses hibah harta saya berjalan lancar dan cepat. Beliau sangat sabar menerangkan setiap proses dan memastikan saya faham sepenuhnya.</blockquote>
+      <div class="t-author"><div class="t-avatar">AN</div><div><div class="t-name">Ahmad Nizam</div><div class="t-loc">Kuala Lumpur</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>Saya tidak tahu apa yang perlu dibuat selepas suami meninggal dunia. Alhamdulillah, Kak Desi bantu urus semua tuntutan pusaka dengan profesional dan penuh empati.</blockquote>
+      <div class="t-author"><div class="t-avatar">RS</div><div><div class="t-name">Rohani Sulaiman</div><div class="t-loc">Selangor</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>Pakej Khairat Pusaka yang saya ambil sangat berbaloi. Kos sangat berpatutan dan saya tenang sebab tahu harta saya akan diurus dengan baik selepas saya tiada.</blockquote>
+      <div class="t-author"><div class="t-avatar">MF</div><div><div class="t-name">Mohd Faizal</div><div class="t-loc">Johor Bahru</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal" id="hubungi">
+  <div>
+    <h2>Jangan Tunggu Sehingga Terlambat</h2>
+    <p>Mulakan perancangan harta anda hari ini. Konsultasi percuma, tanpa komitmen.</p>
+  </div>
+  <div class="cta-banner-actions">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum+Desi%2C+saya+ingin+mulakan+perancangan+harta+pusaka+saya+sekarang." class="btn-wa-green">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+      WhatsApp Sekarang
+    </a>
+    <a href="tel:+60102228556" class="btn-secondary">📞 Telefon</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" style="height:48px;margin-bottom:1rem;" onerror="this.style.display='none'"/>
+      <p>Perunding Pewarisan Harta Islam bertauliah di bawah Rakyat Trustee Berhad. Wasiat · Hibah · Pusaka · Amanah.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">📷</a>
+        <a href="#" class="social-btn">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Perkhidmatan</h4>
+      <ul>
+        <li><a href="wasiatdigital.html">Wasiat Digital</a></li>
+        <li><a href="ipusaka.html">Amanah i-Pusaka</a></li>
+        <li><a href="amanahtakaful.html">Amanah Takaful</a></li>
+        <li><a href="hibahharta.html">Hibah Hartanah</a></li>
+        <li><a href="pentadbiranpusaka.html">Pentadbiran Pusaka</a></li>
+        <li><a href="hartasepencarian.html">Deklarasi Harta Sepencarian</a></li>
+        <li><a href="amanahtunai.html">Amanah Tunai</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Pautan</h4>
+      <ul>
+        <li><a href="#tentang">Tentang Saya</a></li>
+        <li><a href="#">Artikel</a></li>
+        <li><a href="#">Galeri</a></li>
+        <li><a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Peluang+Kerjaya.">Peluang Kerjaya</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hubungi</h4>
+      <div class="footer-contact-item">📞 +6010-222 8556</div>
+      <div class="footer-contact-item">💬 +6010-222 8556 (WhatsApp)</div>
+      <div class="footer-contact-item">📧 suriyanirtb@gmail.com</div>
+      <div class="footer-contact-item">📍 Kuala Lumpur, Malaysia</div>
+    </div>
+  </div>
+  <div class="disclaimer">
+    <strong>Penafian:</strong> Laman web ini bukan hak milik atau di bawah pengurusan Rakyat Trustee Berhad (No. Pendaftaran Syarikat: 202201016445 (1462142-U)). Segala maklumat yang terkandung adalah bebas daripada pengurusan Rakyat Trustee Berhad. Desi Suriyani (No. ID: [RA0118]) adalah Perunding Perwarisan Harta Islam yang mendaftar dan sah di bawah Rakyat Trustee Berhad. Pengguna bertanggungjawab sepenuhnya untuk menilai ketepatan dan kegunaan maklumat yang terdapat di sini.
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Desi Suriyani | Rakyat Trustee Berhad. Hak Cipta Terpelihara.</p>
+    <p>Wasiat · Hibah · Pusaka · Amanah</p>
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a href="https://wa.me/60102228556?text=Assalamualaikum+Desi%2C+boleh+saya+tahu+lebih+lanjut+tentang+perkhidmatan+pewarisan+harta%3F" class="wa-float" title="Hubungi via WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30">
+    <path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/>
+    <path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/>
+    <path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/>
+  </svg>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  window.addEventListener("scroll", function() {
+    document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+  });
+
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    reveals.forEach(function(el) { el.classList.add("animate"); });
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry, i) {
+        if (entry.isIntersecting) {
+          setTimeout(function() { entry.target.classList.add("visible"); }, i * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach(function(el) { revealObserver.observe(el); });
+  }
+
+  var counterDone = false;
+  function runCounters() {
+    if (counterDone) return;
+    counterDone = true;
+    document.querySelectorAll(".stat-num[data-target]").forEach(function(el) {
+      var target = parseInt(el.getAttribute("data-target"));
+      var suffix = el.getAttribute("data-suffix") || "";
+      var current = 0; var steps = 80; var increment = target / steps;
+      var timer = setInterval(function() {
+        current += increment;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current) + suffix;
+      }, 25);
+    });
+  }
+
+  var statsSection = document.querySelector(".stats-section");
+  if (statsSection && "IntersectionObserver" in window) {
+    var statsObserver = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) { runCounters(); statsObserver.disconnect(); }
+    }, { threshold: 0.1 });
+    statsObserver.observe(statsSection);
+  } else { setTimeout(runCounters, 500); }
+
+  var currentSlide = 0; var autoSlideTimer; var totalSlides = 4;
+  function slideTo(index) {
+    currentSlide = (index + totalSlides) % totalSlides;
+    var track = document.getElementById("sliderTrack");
+    var numEl = document.getElementById("slideNum");
+    if (track) track.style.transform = "translateX(-" + (currentSlide * 25) + "%)";
+    if (numEl) numEl.textContent = currentSlide + 1;
+    document.querySelectorAll(".dot").forEach(function(d, i) { d.classList.toggle("active", i === currentSlide); });
+    resetAutoSlide();
+  }
+  window.slideTo = slideTo;
+  window.slideMove = function(dir) { slideTo(currentSlide + dir); };
+  function resetAutoSlide() {
+    clearInterval(autoSlideTimer);
+    autoSlideTimer = setInterval(function() { slideTo(currentSlide + 1); }, 4500);
+  }
+  var slider = document.getElementById("achieveSlider");
+  if (slider) {
+    var touchStartX = 0;
+    slider.addEventListener("touchstart", function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener("touchend", function(e) {
+      var diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) window.slideMove(diff > 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  resetAutoSlide();
+
+  window.toggleMenu = function() {
+    var links = document.querySelector(".nav-links");
+    if (!links) return;
+    if (links.style.display === "flex") {
+      links.style.display = "none";
+    } else {
+      links.style.display = "flex";
+      links.style.flexDirection = "column";
+      links.style.position = "absolute";
+      links.style.top = "70px"; links.style.left = "0"; links.style.right = "0";
+      links.style.background = "rgba(18,58,90,0.98)";
+      links.style.padding = "2rem"; links.style.gap = "1.5rem";
+    }
+  };
+});
+</script>
+</body>
+</html>

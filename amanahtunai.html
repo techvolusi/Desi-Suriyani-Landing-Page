@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amanah Tunai – Prime Legacy Trust | Rakyat Trustee Berhad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#1e6a9e;--navy-dark:#175f8c;--navy-deeper:#123a5a;--cyan:#39d8f8;--cyan-light:#85e8fb;--cyan-dim:rgba(57,216,248,0.18);--cyan-glow:rgba(57,216,248,0.4);--white:#ffffff;--muted:rgba(255,255,255,0.80);--gold:#e8c55a;--gold-dim:rgba(232,197,90,0.18);--gold-glow:rgba(232,197,90,0.4);--card-bg:rgba(30,106,158,0.50);--border:rgba(232,197,90,0.3)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:#174f7a;color:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#174f7a}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(18,58,90,0.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,197,90,0.3)}
+    .nav-logo img{height:40px}
+    .nav-back{display:flex;align-items:center;gap:0.5rem;color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+    .nav-back:hover{color:var(--gold)}
+    .nav-cta{background:linear-gradient(135deg,var(--gold),#f5d878);color:var(--navy-deeper);padding:0.5rem 1.3rem;border-radius:50px;font-weight:700;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:all 0.25s;white-space:nowrap;box-shadow:0 0 18px var(--gold-glow);}
+    .nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 28px var(--gold-glow)}
+
+/* HERO - gold theme for this product */
+    .hero{padding:8rem 6% 5rem;position:relative;overflow:hidden;background:linear-gradient(135deg, #1e6a9e 0%, #174f7a 50%, #123a5a 100%);}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 20%,rgba(232,197,90,0.15) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 10% 80%,rgba(30,106,158,0.6) 0%,transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--gold-dim);border:1px solid rgba(232,197,90,0.4);padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:600;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:1rem}
+    .hero h1 em{font-style:italic;color:var(--gold)}
+    .hero-desc{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:2rem}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* RETURN CALCULATOR */
+    .calc-card{background:linear-gradient(145deg,rgba(30,106,158,0.7),rgba(18,58,90,0.8));border:1px solid rgba(232,197,90,0.4);border-radius:24px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(232,197,90,0.1);position:relative;overflow:hidden;backdrop-filter:blur(12px);}
+    .calc-card::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow) 0%,transparent 70%)}
+    .cc-label{font-size:0.72rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.2rem}
+    .cc-input-row{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem}
+    .cc-input-row label{font-size:0.8rem;color:var(--muted)}
+    .cc-input{width:100%;background:rgba(18,58,90,0.8);border:1px solid rgba(232,197,90,0.3);color:var(--white);padding:0.65rem 1rem;border-radius:10px;font-size:0.95rem;font-family:'DM Sans',sans-serif;transition:border-color 0.2s}
+    .cc-input:focus{outline:none;border-color:var(--gold)}
+    .cc-divider{height:1px;background:rgba(232,197,90,0.25);margin:1rem 0}
+    .cc-row{display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;padding:0.45rem 0}
+    .cc-row .lbl{color:var(--muted)}
+    .cc-row .val{font-weight:600;color:var(--white)}
+    .cc-row .val.gold{color:var(--gold)}
+    .cc-row .val.cyan{color:var(--cyan)}
+    .cc-total{background:linear-gradient(135deg,var(--gold-dim),rgba(30,106,158,0.5));border:1px solid rgba(232,197,90,0.4);border-radius:14px;padding:1.2rem;margin:1rem 0;text-align:center}
+    .cc-total p{font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem}
+    .cc-total .big{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);line-height:1}
+    .cc-total .sub{font-size:0.78rem;color:rgba(232,197,90,0.8);margin-top:0.3rem}
+    .cc-payment-row{display:flex;gap:0.6rem;margin:0.8rem 0}
+    .cc-payment-box{flex:1;background:rgba(30,106,158,0.6);border:1px solid rgba(232,197,90,0.25);border-radius:10px;padding:0.7rem;text-align:center}
+    .cc-payment-box .p-label{font-size:0.68rem;color:var(--muted);margin-bottom:0.2rem}
+    .cc-payment-box .p-val{font-size:0.9rem;font-weight:700;color:var(--gold)}
+    .cc-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;background:linear-gradient(135deg,var(--gold),#f5d878);color:var(--navy-deeper);padding:0.85rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1rem;transition:all 0.25s;box-shadow:0 0 20px var(--gold-glow);}
+    .cc-cta:hover{transform:translateY(-2px);box-shadow:0 6px 30px var(--gold-glow)}
+
+.section{padding:5rem 6%}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem}
+    .section-label::before, .section-label::after { content:''; flex:1; height:1px; background:rgba(232,197,90,0.4); min-width:30px; }
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:0.8rem}
+    .section-sub{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:620px}
+
+/* STATS */
+    .stats-strip{padding:3rem 6%;background:linear-gradient(135deg,rgba(232,197,90,0.1),rgba(30,106,158,0.5));border-top:1px solid rgba(232,197,90,0.25);border-bottom:1px solid rgba(232,197,90,0.25)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+    .stat-item .stat-val{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:0.3rem}
+    .stat-item .stat-lbl{font-size:0.8rem;color:var(--muted)}
+
+/* KELEBIHAN */
+    .kelebihan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+    .kelebihan-card{background:var(--card-bg);border:1px solid rgba(232,197,90,0.25);border-radius:16px;padding:1.5rem;transition:all 0.3s;text-align:center}
+    .kelebihan-card:hover{border-color:rgba(232,197,90,0.5);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .kelebihan-icon{font-size:2rem;margin-bottom:0.8rem}
+    .kelebihan-card h4{font-weight:600;font-size:0.93rem;margin-bottom:0.4rem}
+    .kelebihan-card p{font-size:0.81rem;color:var(--muted);line-height:1.6}
+
+/* CONTOH PELABURAN */
+    .contoh-section{padding:5rem 6%;background:linear-gradient(180deg, #174f7a 0%, #1e6a9e 100%);border-top:1px solid rgba(232,197,90,0.2)}
+    .contoh-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+    .contoh-card{background:var(--card-bg);border:1px solid rgba(232,197,90,0.3);border-radius:20px;overflow:hidden}
+    .contoh-card.featured{border-color:rgba(232,197,90,0.55);box-shadow:0 0 40px rgba(232,197,90,0.15)}
+    .contoh-header{padding:1.4rem 1.8rem;background:linear-gradient(135deg,rgba(232,197,90,0.2),rgba(30,106,158,0.5));border-bottom:1px solid rgba(232,197,90,0.25)}
+    .contoh-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.3rem}
+    .contoh-header .modal{font-size:0.78rem;color:var(--muted)}
+    .contoh-body{padding:1.5rem 1.8rem}
+    .c-row{display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;padding:0.55rem 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+    .c-row:last-child{border-bottom:none;padding-top:1rem}
+    .c-row .lbl{color:var(--muted)}
+    .c-row .val{font-weight:600;color:var(--white)}
+    .c-row .val.gold{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.3rem}
+    .c-row .val.cyan{color:var(--cyan)}
+    .payment-timeline{margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem}
+    .pt-row{display:flex;justify-content:space-between;align-items:center;background:rgba(232,197,90,0.1);border:1px solid rgba(232,197,90,0.2);border-radius:8px;padding:0.5rem 0.8rem;font-size:0.8rem}
+    .pt-row .period{color:var(--muted)}
+    .pt-row .amount{color:var(--gold);font-weight:600}
+
+/* PROSES */
+    .proses-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;position:relative}
+    .proses-flow::before{content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold),transparent);opacity:0.3}
+    .proses-step{text-align:center;position:relative;z-index:1}
+    .proses-num{width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;background:rgba(30,106,158,0.6);border:2px solid rgba(232,197,90,0.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;position:relative}
+    .proses-num .badge{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy-deeper);font-size:0.68rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .proses-step h4{font-weight:600;font-size:0.88rem;margin-bottom:0.4rem;font-family:'Playfair Display',serif;}
+    .proses-step p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* SYARIAH BADGE */
+    .syariah-section{padding:4rem 6%;background:linear-gradient(135deg,rgba(30,106,158,0.6),rgba(18,58,90,0.4));border-top:1px solid rgba(232,197,90,0.2);border-bottom:1px solid rgba(232,197,90,0.2)}
+    .syariah-card{max-width:800px;margin:0 auto;background:var(--card-bg);border:1px solid rgba(232,197,90,0.3);border-radius:20px;padding:2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+    .syariah-icon{font-size:3rem;flex-shrink:0}
+    .syariah-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;color:var(--gold)}
+    .syariah-card p{font-size:0.87rem;color:var(--muted);line-height:1.65}
+    .syariah-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem}
+    .syariah-tag{background:var(--gold-dim);border:1px solid rgba(232,197,90,0.35);color:var(--gold);font-size:0.73rem;font-weight:600;padding:0.25rem 0.7rem;border-radius:50px}
+
+/* FAQ */
+    .faq-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+    .faq-item{background:var(--card-bg);border:1px solid rgba(232,197,90,0.2);border-radius:12px;overflow:hidden}
+    .faq-q{padding:1.1rem 1.4rem;font-weight:600;font-size:0.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+    .faq-q:hover{color:var(--gold)}
+    .faq-q .arrow{font-size:0.7rem;transition:transform 0.3s;flex-shrink:0}
+    .faq-a{padding:0 1.4rem;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:0.85rem;color:var(--muted);line-height:1.7}
+    .faq-item.open .faq-a{max-height:220px;padding:0 1.4rem 1.2rem}
+    .faq-item.open .arrow{transform:rotate(180deg);color:var(--gold)}
+
+.cta-banner{margin:0 6% 5rem;background:linear-gradient(135deg,rgba(232,197,90,0.15),rgba(30,106,158,0.6));border:1px solid rgba(232,197,90,0.4);border-radius:24px;padding:3.5rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(232,197,90,0.25);}
+    .cta-banner::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--gold-glow) 0%,transparent 70%)}
+    .cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;margin-bottom:0.4rem}
+    .cta-banner p{color:var(--muted);font-size:0.9rem}
+    .cta-banner-btns{display:flex;gap:0.8rem;flex-shrink:0;position:relative;z-index:1}
+
+.btn-gold{display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--gold),#f5d878);color:var(--navy-deeper);padding:0.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 24px var(--gold-glow);transition:all 0.25s}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 30px var(--gold-glow)}
+    .btn-wa{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 20px rgba(37,211,102,0.35);transition:all 0.25s}
+    .btn-wa:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid rgba(232,197,90,0.4);color:var(--white);padding:0.8rem 1.8rem;border-radius:50px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all 0.25s}
+    .btn-secondary:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+
+footer{background:rgba(10,28,44,0.98);border-top:1px solid rgba(232,197,90,0.2);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer img{height:36px}
+    footer p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+    footer a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    footer a:hover{color:var(--gold)}
+
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:500;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:floatBounce 3s ease-in-out infinite}
+    .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.7);}
+    @keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:768px){
+      .hero-grid,.contoh-grid,.kelebihan-grid{grid-template-columns:1fr}
+      .proses-flow{grid-template-columns:repeat(2,1fr)}
+      .proses-flow::before{display:none}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .syariah-card{flex-direction:column;text-align:center}
+      .cta-banner{flex-direction:column;text-align:center;margin:0 4% 4rem}
+      .cta-banner-btns{flex-direction:column;width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/></div>
+  <a href="https://dss-solution.com/DSS_Estate_Planner" class="nav-back">← Kembali ke Laman Utama</a>
+  <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Amanah+Tunai+Prime+Legacy+Trust." class="nav-cta">💰 Tanya Sekarang</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">💰 Produk Pelaburan Rakyat Trustee Berhad</div>
+      <h1>Amanah Tunai<br/><em>Prime Legacy Trust</em></h1>
+      <p class="hero-desc">Pelaburan patuh Syariah yang menawarkan pulangan tetap 7–9% setahun selama 3 tahun. Bayaran dibuat setiap 6 bulan. Pelaburan minimum RM20,000 dengan portfolio Private Debt Instruments pilihan.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+berminat+untuk+melabur+dalam+Amanah+Tunai+Prime+Legacy+Trust." class="btn-gold">💰 Melabur Sekarang</a>
+        <a href="#contoh" class="btn-secondary">Lihat Contoh Pulangan ↓</a>
+      </div>
+    </div>
+
+<div class="calc-card">
+      <div class="cc-label">🧮 Kira Pulangan Pelaburan Anda</div>
+      <div class="cc-input-row">
+        <label>Jumlah Pelaburan (RM) — Minimum RM20,000</label>
+        <input type="number" class="cc-input" id="jumlahLabur" placeholder="Contoh: 100000" value="100000" min="20000" oninput="kiraReturn()"/>
+      </div>
+      <div class="cc-input-row">
+        <label>Kadar Pulangan Tahunan</label>
+        <select class="cc-input" id="kadarReturn" onchange="kiraReturn()">
+          <option value="7">7% setahun (Kadar Minimum)</option>
+          <option value="8" selected>8% setahun (Kadar Tipikal)</option>
+          <option value="9">9% setahun (Kadar Maksimum)</option>
+        </select>
+      </div>
+      <div class="cc-divider"></div>
+      <div class="cc-row"><span class="lbl">Jumlah Pelaburan</span><span class="val" id="disp-modal">RM100,000</span></div>
+      <div class="cc-row"><span class="lbl">Kadar Pulangan</span><span class="val gold" id="disp-kadar">8% / tahun</span></div>
+      <div class="cc-row"><span class="lbl">Pulangan Setiap 6 Bulan</span><span class="val gold" id="disp-6bln">RM4,000</span></div>
+      <div class="cc-row"><span class="lbl">Pulangan Per Tahun</span><span class="val gold" id="disp-yearly">RM8,000</span></div>
+      <div class="cc-total">
+        <p>Jumlah Pulangan 3 Tahun</p>
+        <div class="big" id="disp-total3">RM24,000</div>
+        <div class="sub" id="disp-total-pct">+24% dari pelaburan asal</div>
+      </div>
+      <div class="cc-payment-row" id="payment-timeline"></div>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+berminat+melabur+dalam+Prime+Legacy+Trust.+Boleh+terangkan+lebih+lanjut%3F" class="cc-cta">💰 Hubungi Untuk Melabur</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-val">7–9%</div><div class="stat-lbl">Pulangan Tahunan</div></div>
+    <div class="stat-item"><div class="stat-val">3 Tahun</div><div class="stat-lbl">Tempoh Pelaburan</div></div>
+    <div class="stat-item"><div class="stat-val">RM20k</div><div class="stat-lbl">Pelaburan Minimum</div></div>
+    <div class="stat-item"><div class="stat-val">Setiap 6 Bln</div><div class="stat-lbl">Bayaran Pulangan</div></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-label">Kelebihan</div>
+  <h2 class="section-title">Mengapa Pilih Prime Legacy Trust?</h2>
+  <p class="section-sub">Gabungan pulangan menarik, patuh Syariah dan diuruskan oleh syarikat amanah berlesen.</p>
+  <div class="kelebihan-grid">
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">📈</div>
+      <h4>Pulangan Tetap 7–9% Setahun</h4>
+      <p>Pulangan yang kompetitif berbanding instrumen pelaburan konvensional, dengan kadar yang jelas dari awal.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🕌</div>
+      <h4>100% Patuh Syariah</h4>
+      <p>Portfolio terdiri dari Private Debt Instruments yang telah disahkan patuh Syariah oleh Lembaga Penasihat Syariah RTB.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">💵</div>
+      <h4>Bayaran Setiap 6 Bulan</h4>
+      <p>Nikmati aliran tunai berkala — pulangan dibayar 2 kali setahun, memberikan anda pendapatan pasif yang konsisten.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🏛️</div>
+      <h4>Diuruskan RTB — Berlesen & Dipercayai</h4>
+      <p>Wang pelaburan diuruskan oleh Rakyat Trustee Berhad yang berlesen di bawah Akta Syarikat Amanah 1949.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🔒</div>
+      <h4>Private Debt Instruments</h4>
+      <p>Portfolio terdiri dari instrumen hutang swasta pilihan yang menawarkan kestabilan dan keselamatan pelaburan.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">📊</div>
+      <h4>Pelan Pelaburan Jelas & Telus</h4>
+      <p>Semua terma, kadar pulangan dan jadual bayaran ditetapkan dari awal. Tiada kejutan tersembunyi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contoh-section" id="contoh">
+  <div class="section-label">Contoh Pulangan</div>
+  <h2 class="section-title">Ilustrasi Pelaburan 3 Tahun</h2>
+  <p class="section-sub">Contoh kiraan berdasarkan kadar tipikal 8% setahun (4% setiap 6 bulan).</p>
+  <div class="contoh-grid">
+
+<div class="contoh-card">
+      <div class="contoh-header">
+        <h3>Pelaburan RM100,000</h3>
+        <div class="modal">Kadar 8% setahun | Tempoh 3 tahun</div>
+      </div>
+      <div class="contoh-body">
+        <div class="c-row"><span class="lbl">Modal Pelaburan</span><span class="val">RM100,000</span></div>
+        <div class="c-row"><span class="lbl">Pulangan Per 6 Bulan (4%)</span><span class="val cyan">RM4,000</span></div>
+        <div class="c-row"><span class="lbl">Pulangan Per Tahun (8%)</span><span class="val cyan">RM8,000</span></div>
+        <div class="payment-timeline">
+          <div class="pt-row"><span class="period">6 Bulan ke-1</span><span class="amount">+RM4,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-2</span><span class="amount">+RM4,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-3</span><span class="amount">+RM4,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-4</span><span class="amount">+RM4,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-5</span><span class="amount">+RM4,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-6</span><span class="amount">+RM4,000</span></div>
+        </div>
+        <div class="c-row"><span class="lbl"><strong>Jumlah Pulangan (3 Tahun)</strong></span><span class="val gold">RM24,000</span></div>
+      </div>
+    </div>
+
+<div class="contoh-card featured">
+      <div class="contoh-header">
+        <h3>Pelaburan RM200,000</h3>
+        <div class="modal">Kadar 8% setahun | Tempoh 3 tahun</div>
+      </div>
+      <div class="contoh-body">
+        <div class="c-row"><span class="lbl">Modal Pelaburan</span><span class="val">RM200,000</span></div>
+        <div class="c-row"><span class="lbl">Pulangan Per 6 Bulan (4%)</span><span class="val cyan">RM8,000</span></div>
+        <div class="c-row"><span class="lbl">Pulangan Per Tahun (8%)</span><span class="val cyan">RM16,000</span></div>
+        <div class="payment-timeline">
+          <div class="pt-row"><span class="period">6 Bulan ke-1</span><span class="amount">+RM8,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-2</span><span class="amount">+RM8,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-3</span><span class="amount">+RM8,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-4</span><span class="amount">+RM8,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-5</span><span class="amount">+RM8,000</span></div>
+          <div class="pt-row"><span class="period">6 Bulan ke-6</span><span class="amount">+RM8,000</span></div>
+        </div>
+        <div class="c-row"><span class="lbl"><strong>Jumlah Pulangan (3 Tahun)</strong></span><span class="val gold">RM48,000</span></div>
+      </div>
+    </div>
+
+</div>
+  <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:1.5rem">* Ilustrasi berdasarkan kadar 8% setahun. Kadar sebenar 7–9% bergantung kepada prestasi portfolio. Pelaburan tertakluk kepada risiko.</p>
+</section>
+
+<section class="section">
+  <div class="section-label">Proses</div>
+  <h2 class="section-title">Cara Melabur dalam Prime Legacy Trust</h2>
+  <div class="proses-flow">
+    <div class="proses-step">
+      <div class="proses-num"><span>📞</span><div class="badge">1</div></div>
+      <h4>Hubungi Desi Suriyani</h4>
+      <p>WhatsApp untuk konsultasi pelaburan percuma dan semak kelayakan anda.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>📋</span><div class="badge">2</div></div>
+      <h4>Isi Borang Permohonan</h4>
+      <p>Lengkapkan borang pelaburan dan dokumen KYC (Know Your Customer) yang diperlukan.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>💳</span><div class="badge">3</div></div>
+      <h4>Pindahkan Modal</h4>
+      <p>Pindahkan minimum RM20,000 ke akaun RTB yang ditetapkan. Pelaburan anda mula berjalan.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>💰</span><div class="badge">4</div></div>
+      <h4>Terima Pulangan</h4>
+      <p>Pulangan dibayar ke akaun anda setiap 6 bulan sepanjang tempoh 3 tahun.</p>
+    </div>
+  </div>
+</section>
+
+<section class="syariah-section">
+  <div class="syariah-card">
+    <div class="syariah-icon">🕌</div>
+    <div>
+      <h3>Patuh Syariah — Disahkan Lembaga Penasihat RTB</h3>
+      <p>Prime Legacy Trust menggunakan instrumen pelaburan yang telah disahkan patuh Syariah oleh Lembaga Penasihat Syariah Rakyat Trustee Berhad. Portfolio terdiri daripada Private Debt Instruments yang bebas dari unsur riba, gharar dan maysir.</p>
+      <div class="syariah-tags">
+        <span class="syariah-tag">✓ Bebas Riba</span>
+        <span class="syariah-tag">✓ Bebas Gharar</span>
+        <span class="syariah-tag">✓ Disahkan Penasihat Syariah</span>
+        <span class="syariah-tag">✓ Private Debt Instruments</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:3rem;max-width:780px;margin:0 auto;padding-left:6%;padding-right:6%">
+  <div class="section-label">Soalan Lazim</div>
+  <h2 class="section-title">FAQ Prime Legacy Trust</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Adakah modal saya selamat? <span class="arrow">▼</span></div>
+      <div class="faq-a">Wang pelaburan diuruskan oleh Rakyat Trustee Berhad yang berlesen di bawah Akta Syarikat Amanah 1949 dan dikawal selia oleh pihak berkuasa. Namun, semua pelaburan tertakluk kepada risiko pasaran. Sila baca prospektus dan fahami risiko sebelum melabur.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Boleh saya keluarkan wang sebelum tempoh 3 tahun tamat? <span class="arrow">▼</span></div>
+      <div class="faq-a">Prime Legacy Trust adalah pelaburan bertempoh tetap 3 tahun. Pengeluaran awal mungkin tertakluk kepada terma dan syarat tertentu. Sila berbincang dengan perunding anda untuk maklumat lanjut tentang fleksibiliti pengeluaran.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Bagaimana pulangan dibayar? <span class="arrow">▼</span></div>
+      <div class="faq-a">Pulangan dibayar terus ke akaun bank anda setiap 6 bulan. Berdasarkan kadar 8% setahun, bayaran adalah 4% setiap 6 bulan. Sebagai contoh, pelaburan RM100,000 akan menerima RM4,000 setiap 6 bulan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Adakah pulangan ini terjamin? <span class="arrow">▼</span></div>
+      <div class="faq-a">Kadar 7–9% adalah pulangan yang dijangkakan berdasarkan prestasi portfolio. Seperti semua pelaburan, pulangan sebenar boleh berbeza. RTB akan memberi penerangan lengkap tentang risiko dan jangkaan pulangan semasa proses permohonan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Siapa yang layak melabur dalam Prime Legacy Trust? <span class="arrow">▼</span></div>
+      <div class="faq-a">Mana-mana individu atau entiti yang berumur 18 tahun ke atas dengan modal minimum RM20,000 boleh melabur. Pelabur luar negara juga boleh layak tertakluk kepada syarat-syarat tertentu. Hubungi kami untuk semakan kelayakan.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div>
+    <h2>Mulakan Pelaburan Anda Hari Ini</h2>
+    <p>Minimum RM20,000 | Pulangan 7–9% setahun | Patuh Syariah | Bayaran setiap 6 bulan.</p>
+  </div>
+  <div class="cta-banner-btns">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+berminat+melabur+dalam+Amanah+Tunai+Prime+Legacy+Trust.+Boleh+terangkan+lebih+lanjut%3F" class="btn-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+      WhatsApp Sekarang
+    </a>
+    <a href="tel:+60102228556" class="btn-secondary">📞 Telefon</a>
+  </div>
+</div>
+
+<footer>
+  <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/>
+  <p>© 2025 Desi Suriyani | Rakyat Trustee Berhad (202201016445)</p>
+  <a href="index.html">← Kembali ke Laman Utama</a>
+</footer>
+
+<a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+berminat+tentang+Amanah+Tunai+Prime+Legacy+Trust." class="wa-float">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  window.kiraReturn = function() {
+    var modal = parseFloat(document.getElementById("jumlahLabur").value) || 0;
+    var kadar = parseFloat(document.getElementById("kadarReturn").value) || 8;
+    if (modal < 20000) { modal = 20000; document.getElementById("jumlahLabur").value = 20000; }
+    var per6bln = modal * (kadar / 2 / 100);
+    var yearly = modal * (kadar / 100);
+    var total3 = yearly * 3;
+    var pct3 = ((total3 / modal) * 100).toFixed(0);
+    document.getElementById("disp-modal").textContent = "RM" + modal.toLocaleString("ms-MY");
+    document.getElementById("disp-kadar").textContent = kadar + "% / tahun";
+    document.getElementById("disp-6bln").textContent = "RM" + per6bln.toLocaleString("ms-MY", {maximumFractionDigits:0});
+    document.getElementById("disp-yearly").textContent = "RM" + yearly.toLocaleString("ms-MY", {maximumFractionDigits:0});
+    document.getElementById("disp-total3").textContent = "RM" + total3.toLocaleString("ms-MY", {maximumFractionDigits:0});
+    document.getElementById("disp-total-pct").textContent = "+" + pct3 + "% dari pelaburan asal";
+    var tl = document.getElementById("payment-timeline");
+    tl.innerHTML = "";
+    for (var i = 1; i <= 6; i++) {
+      var div = document.createElement("div");
+      div.className = "cc-payment-box";
+      div.innerHTML = '<div class="p-label">6 Bulan ke-' + i + '</div><div class="p-val">+RM' + per6bln.toLocaleString("ms-MY",{maximumFractionDigits:0}) + '</div>';
+      tl.appendChild(div);
+    }
+  };
+  kiraReturn();
+
+  document.querySelectorAll(".faq-q").forEach(function(q) {
+    q.addEventListener("click", function() {
+      var item = this.parentElement;
+      var wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function(i){ i.classList.remove("open"); });
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+});
+</script>
+</body>
+</html>

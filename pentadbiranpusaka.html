@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pentadbiran Pusaka – Rakyat Trustee Berhad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      /* LIGHTER THEME */
+      --navy: #1e6a9e;
+      --navy-dark: #175f8c;
+      --navy-deeper: #123a5a;
+      --cyan: #39d8f8;
+      --cyan-light: #85e8fb;
+      --cyan-dim: rgba(57,216,248,0.18);
+      --cyan-glow: rgba(57,216,248,0.4);
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.80);
+      --gold: #e8c55a;
+      --card-bg: rgba(30,106,158,0.50);
+      --border: rgba(57,216,248,0.28);
+      --red: #f87171;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:#174f7a;color:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#174f7a}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(18,58,90,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-logo img{height:40px}
+    .nav-back{display:flex;align-items:center;gap:0.5rem;color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+    .nav-back:hover{color:var(--cyan)}
+    .nav-cta{background:var(--cyan);color:var(--navy-deeper);padding:0.5rem 1.3rem;border-radius:50px;font-weight:600;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:all 0.25s;white-space:nowrap;box-shadow:0 0 18px var(--cyan-glow);}
+    .nav-cta:hover{background:var(--cyan-light);transform:translateY(-1px);box-shadow:0 0 28px var(--cyan-glow);}
+
+.hero{padding:8rem 6% 5rem;position:relative;overflow:hidden;background:linear-gradient(135deg, #1e6a9e 0%, #174f7a 50%, #123a5a 100%);}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 70% 50%,rgba(30,106,158,0.7) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 10% 80%,rgba(57,216,248,0.12) 0%,transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--cyan-dim);border:1px solid var(--border);padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:600;color:var(--cyan);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:1rem}
+    .hero h1 em{font-style:italic;color:var(--cyan)}
+    .hero-desc{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:2rem}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* KOS CARD — interactive calculator */
+    .kos-card{background:var(--card-bg);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(57,216,248,0.08);position:relative;overflow:hidden;backdrop-filter:blur(12px);}
+    .kos-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .kc-label{font-size:0.72rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.2rem}
+    .kc-input-row{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.2rem}
+    .kc-input-row label{font-size:0.8rem;color:var(--muted)}
+    .kc-input{width:100%;background:rgba(18,58,90,0.8);border:1px solid var(--border);color:var(--white);padding:0.65rem 1rem;border-radius:10px;font-size:0.95rem;font-family:'DM Sans',sans-serif;transition:border-color 0.2s}
+    .kc-input:focus{outline:none;border-color:var(--cyan)}
+    .kc-divider{height:1px;background:var(--border);margin:1rem 0}
+    .kc-row{display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;padding:0.45rem 0}
+    .kc-row .lbl{color:var(--muted)}
+    .kc-row .val{font-weight:600;color:var(--white)}
+    .kc-row .val.cyan{color:var(--cyan)}
+    .kc-row .val.red{color:var(--red)}
+    .kc-total{background:linear-gradient(135deg,rgba(248,113,113,0.12),rgba(30,106,158,0.4));border:1px solid rgba(248,113,113,0.3);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;text-align:center}
+    .kc-total p{font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem}
+    .kc-total .big{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--red);line-height:1}
+    .kc-protected{background:linear-gradient(135deg,rgba(57,216,248,0.12),rgba(30,106,158,0.4));border:1px solid rgba(57,216,248,0.3);border-radius:12px;padding:0.8rem 1.2rem;margin-top:0.8rem;text-align:center;font-size:0.8rem;color:var(--cyan);font-weight:600}
+    .kc-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;background:#25D366;color:#fff;padding:0.85rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1.2rem;transition:all 0.25s;box-shadow:0 0 20px rgba(37,211,102,0.35);}
+    .kc-cta:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+
+.section{padding:5rem 6%}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem}
+    .section-label::before, .section-label::after { content:''; flex:1; height:1px; background:rgba(57,216,248,0.3); min-width:30px; }
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:0.8rem}
+    .section-sub{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:620px}
+
+/* 5 KEWAJIPAN */
+    .kewajipan-section{padding:5rem 6%;background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%);border-top:1px solid var(--border)}
+    .kewajipan-grid{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;counter-reset:kewajipan}
+    .kewajipan-item{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1.2rem;transition:all 0.3s;counter-increment:kewajipan;position:relative;overflow:hidden}
+    .kewajipan-item:hover{border-color:rgba(57,216,248,0.4);transform:translateX(6px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .kewajipan-item::before{content:counter(kewajipan);position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(57,216,248,0.06);line-height:1}
+    .kewajipan-num{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--navy));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:var(--navy-deeper);flex-shrink:0}
+    .kewajipan-item h4{font-weight:600;font-size:0.95rem;margin-bottom:0.2rem}
+    .kewajipan-item p{font-size:0.82rem;color:var(--muted);line-height:1.5}
+
+/* PROSES */
+    .proses-section{padding:5rem 6%;border-top:1px solid var(--border);background:linear-gradient(180deg, #174f7a 0%, #1e6a9e 100%);}
+    .proses-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
+    .proses-flow::before{content:'';position:absolute;top:36px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0.3}
+    .proses-step{text-align:center;position:relative;z-index:1}
+    .proses-num{width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;background:rgba(30,106,158,0.6);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;position:relative}
+    .proses-num .badge{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:var(--navy-deeper);font-size:0.68rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .proses-step h4{font-weight:600;font-size:0.9rem;margin-bottom:0.4rem;font-family:'Playfair Display',serif;}
+    .proses-step p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* DOKUMEN */
+    .dokumen-section{padding:5rem 6%;border-top:1px solid var(--border);background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%);}
+    .dokumen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+    .dokumen-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:1.3rem;text-align:center;transition:all 0.3s}
+    .dokumen-card:hover{border-color:rgba(57,216,248,0.35);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .dokumen-icon{font-size:1.8rem;margin-bottom:0.6rem}
+    .dokumen-card h4{font-size:0.88rem;font-weight:600;margin-bottom:0.3rem}
+    .dokumen-card p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* FI */
+    .fi-section{padding:5rem 6%;background:linear-gradient(180deg, #174f7a 0%, #1e6a9e 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .fi-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;max-width:700px;margin:2rem auto 0}
+    .fi-card-header{padding:1.2rem 1.5rem;background:var(--navy);border-bottom:1px solid var(--border)}
+    .fi-card-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+    .fi-card-body{padding:1.5rem}
+    .fi-table{width:100%;border-collapse:collapse;font-size:0.85rem}
+    .fi-table th{text-align:left;color:var(--cyan);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;padding:0.5rem 0;border-bottom:1px solid var(--border);font-weight:600}
+    .fi-table td{padding:0.75rem 0;border-bottom:1px solid rgba(57,216,248,0.06);color:var(--muted)}
+    .fi-table td:last-child{font-weight:600;color:var(--white);text-align:right}
+    .fi-table tr:last-child td{border-bottom:none}
+    .fi-note{background:rgba(232,197,90,0.1);border:1px solid rgba(232,197,90,0.25);border-radius:10px;padding:0.9rem 1.2rem;font-size:0.81rem;color:rgba(255,255,255,0.85);line-height:1.65;margin-top:1.2rem}
+
+/* CONTOH KOS */
+    .contoh-section{padding:5rem 6%;padding-top:0}
+    .contoh-card{background:linear-gradient(135deg,rgba(30,106,158,0.5),rgba(57,216,248,0.1));border:1px solid var(--border);border-radius:20px;padding:2rem;max-width:700px;margin:2rem auto 0}
+    .contoh-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;color:var(--cyan)}
+    .contoh-row{display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0;border-bottom:1px solid rgba(57,216,248,0.08);font-size:0.85rem}
+    .contoh-row:last-child{border-bottom:none;padding-top:1rem}
+    .contoh-row .lbl{color:var(--muted)}
+    .contoh-row .val{font-weight:600;color:var(--white)}
+    .contoh-row .val.red{color:var(--red);font-family:'Playfair Display',serif;font-size:1.2rem}
+    .contoh-row .val.cyan{color:var(--cyan)}
+
+/* FAQ */
+    .faq-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+    .faq-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .faq-q{padding:1.1rem 1.4rem;font-weight:600;font-size:0.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+    .faq-q:hover{color:var(--cyan)}
+    .faq-q .arrow{font-size:0.7rem;transition:transform 0.3s;flex-shrink:0}
+    .faq-a{padding:0 1.4rem;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:0.85rem;color:var(--muted);line-height:1.7}
+    .faq-item.open .faq-a{max-height:220px;padding:0 1.4rem 1.2rem}
+    .faq-item.open .arrow{transform:rotate(180deg);color:var(--cyan)}
+
+.cta-banner{margin:0 6% 5rem;background:linear-gradient(135deg, #1e6a9e 0%, rgba(57,216,248,0.2) 100%);border:1px solid rgba(57,216,248,0.3);border-radius:24px;padding:3.5rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(57,216,248,0.25);}
+    .cta-banner::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;margin-bottom:0.4rem}
+    .cta-banner p{color:var(--muted);font-size:0.9rem}
+    .cta-banner-btns{display:flex;gap:0.8rem;flex-shrink:0;position:relative;z-index:1}
+
+.btn-wa{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 20px rgba(37,211,102,0.35);transition:all 0.25s}
+    .btn-wa:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid var(--border);color:var(--white);padding:0.8rem 1.8rem;border-radius:50px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all 0.25s}
+    .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
+
+footer{background:rgba(10,28,44,0.98);border-top:1px solid var(--border);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer img{height:36px}
+    footer p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+    footer a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    footer a:hover{color:var(--cyan)}
+
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:500;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:floatBounce 3s ease-in-out infinite}
+    .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.7);}
+    @keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:768px){
+      .hero-grid{grid-template-columns:1fr}
+      .proses-flow{grid-template-columns:1fr}
+      .proses-flow::before{display:none}
+      .dokumen-grid{grid-template-columns:repeat(2,1fr)}
+      .cta-banner{flex-direction:column;text-align:center;margin:0 4% 4rem}
+      .cta-banner-btns{flex-direction:column;width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/></div>
+  <a href="https://dss-solution.com/DSS_Estate_Planner" class="nav-back">← Kembali ke Laman Utama</a>
+  <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Pentadbiran+Pusaka+RTB." class="nav-cta">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15"><path fill="#25D366" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+    Tanya Sekarang
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">⚖️ Produk Rakyat Trustee Berhad</div>
+      <h1>Pentadbiran<br/>Pusaka<br/><em>Selesai Dengan</em><br/>Profesional</h1>
+      <p class="hero-desc">Apabila seseorang meninggal dunia, hartanya perlu diuruskan dengan teliti sebelum boleh diagihkan kepada waris. RTB mengurus keseluruhan proses — dari dokumen hingga tukar milik — secara profesional, patuh undang-undang dan patuh Syariah.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+memerlukan+bantuan+Pentadbiran+Pusaka+Rakyat+Trustee." class="btn-wa">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+          Minta Bantuan Sekarang
+        </a>
+        <a href="#fi" class="btn-secondary">Lihat Fi & Kos ↓</a>
+      </div>
+    </div>
+
+<div class="kos-card">
+      <div class="kc-label">🧮 Kira Anggaran Kos Pentadbiran Pusaka</div>
+      <div class="kc-input-row">
+        <label>Jumlah Anggaran Nilai Harta Pusaka (RM)</label>
+        <input type="number" class="kc-input" id="nilaiHarta" placeholder="Contoh: 500000" value="500000" oninput="kiraPusaka()"/>
+      </div>
+      <div class="kc-divider"></div>
+      <div class="kc-row"><span class="lbl">Nilai Harta Pusaka</span><span class="val" id="disp-harta">RM500,000</span></div>
+      <div class="kc-row"><span class="lbl">Fi Pentadbiran (1.8%)</span><span class="val red" id="disp-fi">RM9,000</span></div>
+      <div class="kc-row"><span class="lbl">Anggaran Kos Pihak Ke-3</span><span class="val red">~RM2,000</span></div>
+      <div class="kc-total">
+        <p>Anggaran Jumlah Kos Pentadbiran</p>
+        <div class="big" id="disp-total">RM11,000</div>
+      </div>
+      <div class="kc-protected">✓ Dilindungi dengan Amanah i-Pusaka — kos ini percuma untuk waris anda</div>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+memerlukan+bantuan+Pentadbiran+Pusaka.+Boleh+bantu%3F" class="kc-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+        Hubungi Desi Suriyani
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="kewajipan-section">
+  <div class="section-label">Kewajipan</div>
+  <h2 class="section-title">5 Kewajipan Sebelum Harta Boleh Dibahagi</h2>
+  <p class="section-sub">Mengikut undang-undang Islam dan sivil Malaysia, 5 perkara ini <strong>wajib diselesaikan</strong> sebelum mana-mana harta pusaka boleh diagihkan kepada waris.</p>
+  <div class="kewajipan-grid">
+    <div class="kewajipan-item">
+      <div class="kewajipan-num">1</div>
+      <div>
+        <h4>Selesaikan Kos Pengebumian</h4>
+        <p>Semua kos berkaitan jenazah — pengkebumian, upacara dan lain-lain perbelanjaan segera perlu diselesaikan dahulu dari harta pusaka.</p>
+      </div>
+    </div>
+    <div class="kewajipan-item">
+      <div class="kewajipan-num">2</div>
+      <div>
+        <h4>Menyelesaikan Hutang Si Mati (Dunia & Akhirat)</h4>
+        <p>Hutang kepada manusia (bank, individu, syarikat) dan hutang agama (zakat, nazar, kaffarah) mesti diselesaikan sebelum harta dibahagi.</p>
+      </div>
+    </div>
+    <div class="kewajipan-item">
+      <div class="kewajipan-num">3</div>
+      <div>
+        <h4>Menyelesaikan Tuntutan Harta Sepencarian</h4>
+        <p>Jika si mati bersuami/beristeri, bahagian harta sepencarian (harta usaha bersama semasa perkahwinan) perlu ditentukan dan diasingkan terlebih dahulu.</p>
+      </div>
+    </div>
+    <div class="kewajipan-item">
+      <div class="kewajipan-num">4</div>
+      <div>
+        <h4>Melaksanakan Wasiat (⅓ Untuk Bukan Waris)</h4>
+        <p>Jika si mati meninggalkan wasiat, wasiat tersebut perlu dilaksanakan — maksimum ⅓ dari harta bersih boleh diwasiatkan kepada bukan waris.</p>
+      </div>
+    </div>
+    <div class="kewajipan-item">
+      <div class="kewajipan-num">5</div>
+      <div>
+        <h4>Membahagikan Harta Mengikut Hukum Faraid</h4>
+        <p>Baki harta selepas semua perkara di atas diselesaikan, baharu dibahagikan kepada waris mengikut nisbah Faraid yang ditetapkan oleh hukum Islam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proses-section">
+  <div class="section-label">Proses</div>
+  <h2 class="section-title">Cara RTB Uruskan Pusaka Anda</h2>
+  <p class="section-sub">Dari penyerahan dokumen hingga tukar milik hartanah — RTB uruskan sepenuhnya.</p>
+  <div class="proses-flow">
+    <div class="proses-step">
+      <div class="proses-num"><span>📁</span><div class="badge">1</div></div>
+      <h4>Waris Serahkan Dokumen</h4>
+      <p>Waris menghubungi RTB dan menyerahkan semua dokumen berkaitan si mati dan harta pusaka.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>⚙️</span><div class="badge">2</div></div>
+      <h4>RTB Proses Pentadbiran</h4>
+      <p>RTB urus 5 kewajipan — selesai hutang, harta sepencarian, wasiat dan kira pembahagian faraid.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>🏠</span><div class="badge">3</div></div>
+      <h4>Tukar Milik & Agihan</h4>
+      <p>RTB fasilitasi proses tukar milik harta kepada waris yang berhak mengikut hukum faraid.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dokumen-section">
+  <div class="section-label">Dokumen</div>
+  <h2 class="section-title">Dokumen Yang Diperlukan</h2>
+  <p class="section-sub">Sediakan dokumen-dokumen ini untuk mempercepatkan proses pentadbiran pusaka.</p>
+  <div class="dokumen-grid">
+    <div class="dokumen-card">
+      <div class="dokumen-icon">🪪</div>
+      <h4>MyKad / Pasport Si Mati</h4>
+      <p>Salinan kad pengenalan atau pasport si mati yang telah disahkan.</p>
+    </div>
+    <div class="dokumen-card">
+      <div class="dokumen-icon">📜</div>
+      <h4>Sijil Kematian</h4>
+      <p>Sijil kematian asal yang dikeluarkan oleh JPN atau hospital.</p>
+    </div>
+    <div class="dokumen-card">
+      <div class="dokumen-icon">👪</div>
+      <h4>Dokumen Waris</h4>
+      <p>MyKad semua waris, sijil perkahwinan, sijil kelahiran anak-anak.</p>
+    </div>
+    <div class="dokumen-card">
+      <div class="dokumen-icon">🏠</div>
+      <h4>Geran Hartanah</h4>
+      <p>Salinan geran tanah atau hartanah yang dimiliki si mati.</p>
+    </div>
+    <div class="dokumen-card">
+      <div class="dokumen-icon">🏦</div>
+      <h4>Penyata Bank / Akaun</h4>
+      <p>Penyata akaun bank, saham, KWSP, ASB dan aset kewangan lain.</p>
+    </div>
+    <div class="dokumen-card">
+      <div class="dokumen-icon">📋</div>
+      <h4>Dokumen Hutang</h4>
+      <p>Surat pinjaman, kad kredit, hutang peribadi atau hutang perniagaan si mati.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fi-section" id="fi">
+  <div class="section-label">Fi & Harga</div>
+  <h2 class="section-title">Kos Pentadbiran Pusaka RTB</h2>
+  <div class="fi-card">
+    <div class="fi-card-header"><h3>💼 Struktur Fi Pentadbiran Pusaka</h3></div>
+    <div class="fi-card-body">
+      <table class="fi-table">
+        <tr><th>Perkara</th><th>Jumlah</th></tr>
+        <tr><td>Deposit Awal</td><td>Bermula dari RM500</td></tr>
+        <tr><td>Fi Pentadbiran / Pelaksanaan</td><td>1.8% dari nilai aset semasa</td></tr>
+        <tr><td>Kos Pihak Ke-3 (anggaran)</td><td>~RM2,000</td></tr>
+        <tr><td>Kos Peguam (jika perlu)</td><td>Bergantung kepada kes</td></tr>
+      </table>
+      <div class="fi-note">⚠️ <strong>Nota Penting:</strong> Fi 1.8% adalah fi RTB sahaja dan tidak termasuk kos pihak ketiga seperti fi peguam, fi pejabat tanah, duti setem dan lain-lain perbelanjaan berkaitan yang mungkin timbul dalam proses pentadbiran pusaka.</div>
+    </div>
+  </div>
+</section>
+
+<section class="contoh-section">
+  <div class="section-label">Contoh Kiraan</div>
+  <h2 class="section-title">Ilustrasi Kos Pusaka</h2>
+  <p class="section-sub">Contoh pengiraan kos untuk harta pusaka bernilai RM1,000,000.</p>
+  <div class="contoh-card">
+    <div class="contoh-title">📊 Harta Pusaka: RM1,000,000</div>
+    <div class="contoh-row"><span class="lbl">Jumlah Nilai Harta Pusaka</span><span class="val">RM1,000,000</span></div>
+    <div class="contoh-row"><span class="lbl">Fi Pentadbiran RTB (1.8%)</span><span class="val">RM18,000</span></div>
+    <div class="contoh-row"><span class="lbl">Anggaran Kos Pihak Ke-3</span><span class="val">~RM2,000</span></div>
+    <div class="contoh-row">
+      <span class="lbl"><strong>Jumlah Anggaran Kos Keseluruhan</strong></span>
+      <span class="val red">~RM20,000</span>
+    </div>
+  </div>
+  <div style="max-width:700px;margin:1.2rem auto 0;background:var(--cyan-dim);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;font-size:0.85rem;line-height:1.65;color:rgba(255,255,255,0.8)">
+    💡 <strong>Elak bebankan waris anda:</strong> Dengan melanggan <strong>Amanah i-Pusaka</strong> bermula dari RM60/bulan, tabung RM60,000 akan menampung kos ini sepenuhnya. Baki RM40,000 diserahkan kepada waris.
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+tentang+Amanah+i-Pusaka+untuk+lindungi+kos+pentadbiran+pusaka." style="color:var(--cyan);font-weight:600;margin-left:0.4rem">Ketahui lebih →</a>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;max-width:780px;margin:0 auto;padding-left:6%;padding-right:6%">
+  <div class="section-label">Soalan Lazim</div>
+  <h2 class="section-title">FAQ Pentadbiran Pusaka</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Berapa lama proses pentadbiran pusaka mengambil masa? <span class="arrow">▼</span></div>
+      <div class="faq-a">Tempoh bergantung kepada kerumitan kes, jumlah aset dan kesempurnaan dokumen. Secara umumnya, kes mudah boleh selesai dalam 6–12 bulan, manakala kes yang melibatkan hartanah, perniagaan atau pertikaian waris boleh mengambil masa 1–3 tahun atau lebih.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apa yang perlu dilakukan segera selepas ahli keluarga meninggal dunia? <span class="arrow">▼</span></div>
+      <div class="faq-a">Langkah pertama adalah dapatkan Sijil Kematian dari JPN atau hospital. Kemudian hubungi RTB atau perunding anda untuk panduan segera. Jangan buat sebarang pindah milik harta atau pengeluaran wang sebelum mendapat nasihat undang-undang.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Boleh RTB urus pusaka tanpa wasiat? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya. RTB boleh menguruskan pentadbiran pusaka walaupun si mati tidak meninggalkan wasiat. Dalam kes ini, harta akan dibahagikan mengikut Hukum Faraid (untuk Muslim) atau Akta Pembahagian 1958 (untuk bukan Muslim).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Bagaimana jika waris tidak bersetuju dengan pembahagian pusaka? <span class="arrow">▼</span></div>
+      <div class="faq-a">RTB akan bertindak sebagai pihak berkecuali yang profesional. Pembahagian mengikut hukum faraid adalah ditetapkan dan tidak boleh diubah sesuka hati. Jika berlaku pertikaian, RTB boleh membantu mediasi atau merujuk kes ke mahkamah.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Adakah harta dalam EPF / KWSP tertakluk kepada faraid? <span class="arrow">▼</span></div>
+      <div class="faq-a">Tidak secara langsung. Akaun KWSP diagihkan kepada penama yang dilantik semasa hidup — bukan mengikut faraid. Namun penama wajib membahagikan wang tersebut kepada waris yang berhak mengikut faraid. Ini adalah salah satu kepentingan perancangan pusaka awal.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div>
+    <h2>Ada Kes Pusaka? Kami Sedia Bantu</h2>
+    <p>Konsultasi percuma. RTB uruskan dari A hingga Z. Hubungi Desi Suriyani sekarang.</p>
+  </div>
+  <div class="cta-banner-btns">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+memerlukan+bantuan+untuk+uruskan+pentadbiran+pusaka.+Boleh+bantu%3F" class="btn-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+      WhatsApp Sekarang
+    </a>
+    <a href="tel:+60102228556" class="btn-secondary">📞 Telefon</a>
+  </div>
+</div>
+
+<footer>
+  <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/>
+  <p>© 2025 Desi Suriyani | Rakyat Trustee Berhad (202201016445)</p>
+  <a href="index.html">← Kembali ke Laman Utama</a>
+</footer>
+
+<a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+memerlukan+bantuan+Pentadbiran+Pusaka+Rakyat+Trustee." class="wa-float">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  window.kiraPusaka = function() {
+    var harta = parseFloat(document.getElementById("nilaiHarta").value) || 0;
+    var fi = harta * 0.018;
+    var pihak3 = 2000;
+    var total = fi + pihak3;
+    document.getElementById("disp-harta").textContent = "RM" + harta.toLocaleString("ms-MY");
+    document.getElementById("disp-fi").textContent = "RM" + fi.toLocaleString("ms-MY", {maximumFractionDigits:0});
+    document.getElementById("disp-total").textContent = "RM" + total.toLocaleString("ms-MY", {maximumFractionDigits:0});
+  };
+
+  document.querySelectorAll(".faq-q").forEach(function(q) {
+    q.addEventListener("click", function() {
+      var item = this.parentElement;
+      var wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function(i){ i.classList.remove("open"); });
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+});
+</script>
+</body>
+</html>

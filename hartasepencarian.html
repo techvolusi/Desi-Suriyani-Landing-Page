@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deklarasi Harta Sepencarian – Rakyat Trustee Berhad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      /* LIGHTER THEME */
+      --navy: #1e6a9e;
+      --navy-dark: #175f8c;
+      --navy-deeper: #123a5a;
+      --cyan: #39d8f8;
+      --cyan-light: #85e8fb;
+      --cyan-dim: rgba(57,216,248,0.18);
+      --cyan-glow: rgba(57,216,248,0.4);
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.80);
+      --gold: #e8c55a;
+      --card-bg: rgba(30,106,158,0.50);
+      --border: rgba(57,216,248,0.28);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:#174f7a;color:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#174f7a}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(18,58,90,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-logo img{height:40px}
+    .nav-back{display:flex;align-items:center;gap:0.5rem;color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+    .nav-back:hover{color:var(--cyan)}
+    .nav-cta{background:var(--cyan);color:var(--navy-deeper);padding:0.5rem 1.3rem;border-radius:50px;font-weight:600;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:all 0.25s;white-space:nowrap;box-shadow:0 0 18px var(--cyan-glow);}
+    .nav-cta:hover{background:var(--cyan-light);transform:translateY(-1px);box-shadow:0 0 28px var(--cyan-glow);}
+
+.hero{padding:8rem 6% 5rem;position:relative;overflow:hidden;background:linear-gradient(135deg, #1e6a9e 0%, #174f7a 50%, #123a5a 100%);}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 30%,rgba(30,106,158,0.7) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 10% 80%,rgba(57,216,248,0.12) 0%,transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--cyan-dim);border:1px solid var(--border);padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:600;color:var(--cyan);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:1rem}
+    .hero h1 em{font-style:italic;color:var(--cyan)}
+    .hero-desc{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:2rem}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* INFO CARD */
+    .info-card{background:var(--card-bg);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(57,216,248,0.08);position:relative;overflow:hidden;backdrop-filter:blur(12px);}
+    .info-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .ic-label{font-size:0.72rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.4rem}
+    .ic-row{display:flex;justify-content:space-between;align-items:flex-start;padding:0.7rem 0;border-bottom:1px solid rgba(57,216,248,0.08);font-size:0.85rem;gap:1rem}
+    .ic-row:last-of-type{border-bottom:none}
+    .ic-row .lbl{color:var(--muted);flex-shrink:0}
+    .ic-row .val{font-weight:600;color:var(--white);text-align:right}
+    .ic-row .val.cyan{color:var(--cyan)}
+    .ic-row .val.gold{color:var(--gold)}
+    .ic-highlight{background:linear-gradient(135deg,rgba(57,216,248,0.12),rgba(30,106,158,0.4));border:1px solid rgba(57,216,248,0.3);border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0;text-align:center}
+    .ic-highlight p{font-size:0.78rem;color:var(--muted);margin-bottom:0.3rem}
+    .ic-highlight .big{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--cyan);line-height:1.2}
+    .ic-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;background:#25D366;color:#fff;padding:0.85rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1.2rem;transition:all 0.25s;box-shadow:0 0 20px rgba(37,211,102,0.35);}
+    .ic-cta:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+
+.section{padding:5rem 6%}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem}
+    .section-label::before, .section-label::after { content:''; flex:1; height:1px; background:rgba(57,216,248,0.3); min-width:30px; }
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:0.8rem}
+    .section-sub{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:620px}
+
+/* APA ITU SECTION */
+    .explainer{padding:5rem 6%;background:linear-gradient(180deg, #174f7a 0%, #1e6a9e 100%);border-top:1px solid var(--border)}
+    .explainer-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+    .explainer-box{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:1.8rem}
+    .explainer-box.danger{border-color:rgba(248,113,113,0.3);background:rgba(220,38,38,0.06)}
+    .explainer-box.safe{border-color:rgba(57,216,248,0.3)}
+    .eb-header{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem}
+    .eb-icon{font-size:1.5rem}
+    .eb-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+    .eb-list{display:flex;flex-direction:column;gap:0.7rem}
+    .eb-item{display:flex;align-items:flex-start;gap:0.7rem;font-size:0.84rem;color:var(--white);line-height:1.55}
+    .eb-item .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;margin-top:0.45rem}
+    .eb-item .dot.red{background:#f87171}
+
+/* KELEBIHAN */
+    .kelebihan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+    .kelebihan-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s;text-align:center}
+    .kelebihan-card:hover{border-color:rgba(57,216,248,0.4);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .kelebihan-icon{font-size:2rem;margin-bottom:0.8rem}
+    .kelebihan-card h4{font-weight:600;font-size:0.93rem;margin-bottom:0.4rem}
+    .kelebihan-card p{font-size:0.81rem;color:var(--muted);line-height:1.6}
+
+/* SCENARIO */
+    .scenario-section{padding:5rem 6%;border-top:1px solid var(--border);background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%);}
+    .scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+    .scenario-card{border-radius:18px;padding:1.8rem;overflow:hidden;position:relative}
+    .scenario-card.bad{background:rgba(220,38,38,0.08);border:1px solid rgba(248,113,113,0.25)}
+    .scenario-card.good{background:rgba(57,216,248,0.06);border:1px solid rgba(57,216,248,0.25)}
+    .sc-badge{display:inline-block;font-size:0.72rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:50px;margin-bottom:1rem}
+    .scenario-card.bad .sc-badge{background:rgba(248,113,113,0.15);color:#f87171;border:1px solid rgba(248,113,113,0.3)}
+    .scenario-card.good .sc-badge{background:var(--cyan-dim);color:var(--cyan);border:1px solid var(--border)}
+    .scenario-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem}
+    .sc-list{display:flex;flex-direction:column;gap:0.6rem}
+    .sc-item{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.83rem;color:var(--white);line-height:1.5}
+    .sc-item .icon{flex-shrink:0;margin-top:0.1rem}
+
+/* PROSES */
+    .proses-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
+    .proses-flow::before{content:'';position:absolute;top:36px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0.3}
+    .proses-step{text-align:center;position:relative;z-index:1}
+    .proses-num{width:72px;height:72px;border-radius:50%;margin:0 auto 1rem;background:rgba(30,106,158,0.6);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;position:relative}
+    .proses-num .badge{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:var(--navy-deeper);font-size:0.68rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .proses-step h4{font-weight:600;font-size:0.9rem;margin-bottom:0.4rem;font-family:'Playfair Display',serif;}
+    .proses-step p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* FI */
+    .fi-section{padding:5rem 6%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:linear-gradient(180deg, #174f7a 0%, #1e6a9e 100%);}
+    .fi-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;max-width:680px;margin:2rem auto 0}
+    .fi-card-header{padding:1.2rem 1.5rem;background:var(--navy);border-bottom:1px solid var(--border)}
+    .fi-card-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+    .fi-card-body{padding:1.5rem}
+    .fi-table{width:100%;border-collapse:collapse;font-size:0.85rem}
+    .fi-table th{text-align:left;color:var(--cyan);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;padding:0.5rem 0;border-bottom:1px solid var(--border);font-weight:600}
+    .fi-table td{padding:0.75rem 0;border-bottom:1px solid rgba(57,216,248,0.06);color:var(--muted)}
+    .fi-table td:last-child{font-weight:600;color:var(--white);text-align:right}
+    .fi-table tr:last-child td{border-bottom:none}
+    .fi-note{background:rgba(232,197,90,0.1);border:1px solid rgba(232,197,90,0.25);border-radius:10px;padding:0.9rem 1.2rem;font-size:0.81rem;color:rgba(255,255,255,0.85);line-height:1.65;margin-top:1.2rem}
+
+/* FAQ */
+    .faq-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+    .faq-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .faq-q{padding:1.1rem 1.4rem;font-weight:600;font-size:0.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+    .faq-q:hover{color:var(--cyan)}
+    .faq-q .arrow{font-size:0.7rem;transition:transform 0.3s;flex-shrink:0}
+    .faq-a{padding:0 1.4rem;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:0.85rem;color:var(--muted);line-height:1.7}
+    .faq-item.open .faq-a{max-height:240px;padding:0 1.4rem 1.2rem}
+    .faq-item.open .arrow{transform:rotate(180deg);color:var(--cyan)}
+
+.cta-banner{margin:0 6% 5rem;background:linear-gradient(135deg, #1e6a9e 0%, rgba(57,216,248,0.2) 100%);border:1px solid rgba(57,216,248,0.3);border-radius:24px;padding:3.5rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(57,216,248,0.25);}
+    .cta-banner::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;margin-bottom:0.4rem}
+    .cta-banner p{color:var(--muted);font-size:0.9rem}
+    .cta-banner-btns{display:flex;gap:0.8rem;flex-shrink:0;position:relative;z-index:1}
+
+.btn-wa{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 20px rgba(37,211,102,0.35);transition:all 0.25s}
+    .btn-wa:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid var(--border);color:var(--white);padding:0.8rem 1.8rem;border-radius:50px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all 0.25s}
+    .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
+
+footer{background:rgba(10,28,44,0.98);border-top:1px solid var(--border);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer img{height:36px}
+    footer p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+    footer a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    footer a:hover{color:var(--cyan)}
+
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:500;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:floatBounce 3s ease-in-out infinite}
+    .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.7);}
+    @keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:768px){
+      .hero-grid,.explainer-grid,.scenario-grid,.kelebihan-grid{grid-template-columns:1fr}
+      .proses-flow{grid-template-columns:1fr}
+      .proses-flow::before{display:none}
+      .cta-banner{flex-direction:column;text-align:center;margin:0 4% 4rem}
+      .cta-banner-btns{flex-direction:column;width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/></div>
+  <a href="https://dss-solution.com/DSS_Estate_Planner" class="nav-back">← Kembali ke Laman Utama</a>
+  <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Deklarasi+Harta+Sepencarian." class="nav-cta">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15"><path fill="#25D366" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+    Tanya Sekarang
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">📋 Produk Rakyat Trustee Berhad</div>
+      <h1>Deklarasi<br/>Harta<br/>Sepencarian<br/><em>Lindungi Hak</em><br/>Suami & Isteri</h1>
+      <p class="hero-desc">Harta sepencarian adalah harta yang diperoleh bersama semasa perkahwinan. Tanpa deklarasi yang sah, hak anda mungkin tidak diiktiraf semasa pembahagian pusaka. RTB membantu anda mendokumenkan harta sepencarian secara sah dan selamat.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+buat+Deklarasi+Harta+Sepencarian+melalui+Rakyat+Trustee." class="btn-wa">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+          Daftar Sekarang
+        </a>
+        <a href="#fi" class="btn-secondary">Lihat Fi & Harga ↓</a>
+      </div>
+    </div>
+
+<div class="info-card">
+      <div class="ic-label">✦ Ringkasan Produk</div>
+      <div class="ic-row"><span class="lbl">Fi Pendaftaran</span><span class="val cyan">RM1,000</span></div>
+      <div class="ic-row"><span class="lbl">Fi Pindaan</span><span class="val">RM300</span></div>
+      <div class="ic-row"><span class="lbl">Fi Pentadbiran</span><span class="val">–</span></div>
+      <div class="ic-row"><span class="lbl">Siapa Perlu Daftar</span><span class="val cyan">Suami & Isteri bersama</span></div>
+      <div class="ic-row"><span class="lbl">Dokumen Output</span><span class="val">Deklarasi sah Mahkamah</span></div>
+      <div class="ic-row"><span class="lbl">Manfaat Utama</span><span class="val gold">Lindungi hak kedua-dua pihak</span></div>
+      <div class="ic-highlight">
+        <p>Status Dokumen</p>
+        <div class="big">Sah Digunakan<br/>di Mahkamah</div>
+      </div>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+buat+Deklarasi+Harta+Sepencarian.+Boleh+terangkan+lebih%3F" class="ic-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+        Hubungi Desi Suriyani
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="explainer">
+  <div class="section-label">Penerangan</div>
+  <h2 class="section-title">Apa Itu Harta Sepencarian?</h2>
+  <p class="section-sub">Fahami perbezaan antara harta sepencarian dan harta bukan sepencarian supaya hak anda terlindungi.</p>
+  <div class="explainer-grid">
+    <div class="explainer-box safe">
+      <div class="eb-header">
+        <div class="eb-icon">✅</div>
+        <h3>Harta Sepencarian</h3>
+      </div>
+      <div class="eb-list">
+        <div class="eb-item"><div class="dot"></div><span>Rumah yang dibeli bersama semasa berkahwin</span></div>
+        <div class="eb-item"><div class="dot"></div><span>Wang simpanan dari pendapatan semasa perkahwinan</span></div>
+        <div class="eb-item"><div class="dot"></div><span>Perniagaan yang dibina bersama</span></div>
+        <div class="eb-item"><div class="dot"></div><span>Pelaburan yang dibuat dari duit gaji bersama</span></div>
+        <div class="eb-item"><div class="dot"></div><span>Harta yang diusahakan bersama walaupun atas nama seorang sahaja</span></div>
+      </div>
+    </div>
+    <div class="explainer-box danger">
+      <div class="eb-header">
+        <div class="eb-icon">❌</div>
+        <h3>Bukan Harta Sepencarian</h3>
+      </div>
+      <div class="eb-list">
+        <div class="eb-item"><div class="dot red"></div><span>Harta yang dimiliki sebelum berkahwin</span></div>
+        <div class="eb-item"><div class="dot red"></div><span>Harta yang diterima sebagai hadiah atau warisan</span></div>
+        <div class="eb-item"><div class="dot red"></div><span>Wang pampasan kemalangan peribadi</span></div>
+        <div class="eb-item"><div class="dot red"></div><span>Harta yang dibeli sepenuhnya oleh seorang tanpa sumbangan pasangan</span></div>
+        <div class="eb-item"><div class="dot red"></div><span>Harta selepas berlakunya perceraian yang sah</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Kelebihan</div>
+  <h2 class="section-title">5 Manfaat Deklarasi Harta Sepencarian</h2>
+  <div class="kelebihan-grid">
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">⚖️</div>
+      <h4>Pembahagian Ikut Persetujuan Bersama</h4>
+      <p>Anda dan pasangan boleh tetapkan nisbah pembahagian harta ikut sumbangan masing-masing — bukan hanya ikut nama pada geran.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🛡️</div>
+      <h4>Lindungi Hak Suami & Isteri</h4>
+      <p>Terutama isteri yang tidak bekerja tetapi menyumbang dari segi pengurusan rumah dan sokongan keluarga — hak mereka terlindungi.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">⚡</div>
+      <h4>Percepatkan Proses Pusaka</h4>
+      <p>Apabila salah seorang meninggal dunia, bahagian harta sepencarian boleh diasingkan dengan cepat tanpa pertikaian.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">💰</div>
+      <h4>Jimat Kos & Masa</h4>
+      <p>Elak proses mahkamah yang panjang dan mahal untuk menentukan harta sepencarian — selesaikan semasa masih hidup.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🕊️</div>
+      <h4>Elak Pertikaian Keluarga</h4>
+      <p>Dokumen sah mencegah ahli keluarga lain dari menuntut harta yang sepatutnya menjadi hak pasangan yang ditinggalkan.</p>
+    </div>
+    <div class="kelebihan-card" style="grid-column:span 1">
+      <div class="kelebihan-icon">📜</div>
+      <h4>Sah di Mahkamah</h4>
+      <p>Dokumen Deklarasi yang disediakan RTB boleh dikemukakan sebagai bukti sah dalam sebarang prosiding mahkamah.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scenario-section">
+  <div class="section-label">Kenapa Penting</div>
+  <h2 class="section-title">Tanpa Deklarasi vs. Dengan Deklarasi</h2>
+  <p class="section-sub">Lihat perbezaan realiti yang berlaku kepada keluarga yang tidak bersedia berbanding yang telah buat Deklarasi Harta Sepencarian.</p>
+  <div class="scenario-grid">
+    <div class="scenario-card bad">
+      <div class="sc-badge">❌ Tanpa Deklarasi</div>
+      <h3>Situasi Rumah RM500,000 (Nama Suami)</h3>
+      <div class="sc-list">
+        <div class="sc-item"><span class="icon">⚠️</span><span>Suami meninggal dunia. Rumah atas nama suami sahaja.</span></div>
+        <div class="sc-item"><span class="icon">⚠️</span><span>Waris faraid (ibu bapa, adik beradik suami) menuntut hak ke atas rumah.</span></div>
+        <div class="sc-item"><span class="icon">⚠️</span><span>Isteri tidak ada bukti sumbangan — tidak dapat 50% bahagiannya.</span></div>
+        <div class="sc-item"><span class="icon">⚠️</span><span>Terpaksa bawa ke mahkamah — proses panjang, mahal dan menyakitkan.</span></div>
+        <div class="sc-item"><span class="icon">⚠️</span><span>Isteri mungkin terpaksa jual rumah atau keluar dari rumahnya sendiri.</span></div>
+      </div>
+    </div>
+    <div class="scenario-card good">
+      <div class="sc-badge">✅ Dengan Deklarasi RTB</div>
+      <h3>Situasi Sama — Terlindungi</h3>
+      <div class="sc-list">
+        <div class="sc-item"><span class="icon">✅</span><span>Suami & isteri dah buat Deklarasi — isteri 50%, suami 50%.</span></div>
+        <div class="sc-item"><span class="icon">✅</span><span>Suami meninggal dunia. 50% bahagian isteri diasingkan dahulu.</span></div>
+        <div class="sc-item"><span class="icon">✅</span><span>Hanya 50% bahagian suami dibahagi mengikut faraid kepada waris.</span></div>
+        <div class="sc-item"><span class="icon">✅</span><span>Isteri kekal memiliki 50% — tiada siapa boleh halau.</span></div>
+        <div class="sc-item"><span class="icon">✅</span><span>Proses selesai dengan pantas, tanpa pertelingkahan keluarga.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Proses</div>
+  <h2 class="section-title">Cara Buat Deklarasi Harta Sepencarian</h2>
+  <p class="section-sub">Mudah, cepat dan sah di sisi undang-undang. Suami dan isteri perlu hadir bersama.</p>
+  <div class="proses-flow">
+    <div class="proses-step">
+      <div class="proses-num"><span>📞</span><div class="badge">1</div></div>
+      <h4>Hubungi Desi Suriyani</h4>
+      <p>Suami dan isteri hubungi bersama untuk temujanji konsultasi. Senaraikan harta yang ingin dideklarasikan.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>📝</span><div class="badge">2</div></div>
+      <h4>RTB Sediakan Dokumen</h4>
+      <p>RTB menyediakan Dokumen Deklarasi Harta Sepencarian dengan nisbah pembahagian yang dipersetujui bersama.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num"><span>✍️</span><div class="badge">3</div></div>
+      <h4>Tandatangan & Sah</h4>
+      <p>Suami dan isteri menandatangani dokumen. Dokumen sah untuk digunakan di mahkamah bila diperlukan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fi-section" id="fi">
+  <div class="section-label">Fi & Harga</div>
+  <h2 class="section-title">Kos Deklarasi Harta Sepencarian</h2>
+  <div class="fi-card">
+    <div class="fi-card-header"><h3>💼 Struktur Fi RTB</h3></div>
+    <div class="fi-card-body">
+      <table class="fi-table">
+        <tr><th>Perkara</th><th>Jumlah</th></tr>
+        <tr><td>Fi Pendaftaran</td><td>RM1,000</td></tr>
+        <tr><td>Fi Pindaan Dokumen</td><td>RM300</td></tr>
+        <tr><td>Fi Pentadbiran / Pelaksanaan</td><td>–</td></tr>
+      </table>
+      <div class="fi-note">💡 <strong>Nilai terbaik:</strong> Dengan hanya RM1,000, anda dan pasangan mendapat perlindungan hukum ke atas semua harta sepencarian. Tiada fi tambahan untuk bilangan harta — satu bayaran sahaja untuk ketenangan fikiran seumur hidup.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:3rem;max-width:780px;margin:0 auto;padding-left:6%;padding-right:6%">
+  <div class="section-label">Soalan Lazim</div>
+  <h2 class="section-title">FAQ Deklarasi Harta Sepencarian</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Adakah isteri yang tidak bekerja layak menuntut harta sepencarian? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya, layak. Mahkamah Syariah Malaysia mengiktiraf sumbangan tidak langsung isteri — seperti menguruskan rumah tangga, membesarkan anak-anak dan menyokong suami bekerja — sebagai asas untuk tuntutan harta sepencarian. Deklarasi memperkuatkan lagi kedudukan ini secara dokumen.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Boleh kami tentukan sendiri nisbah pembahagian? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya. Suami dan isteri boleh bersetuju dengan nisbah yang dikehendaki — contohnya 50:50, 60:40 atau mana-mana nisbah yang dipersetujui bersama berdasarkan sumbangan masing-masing. RTB akan mendokumenkan persetujuan tersebut secara sah.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Bila masa terbaik untuk buat Deklarasi ini? <span class="arrow">▼</span></div>
+      <div class="faq-a">Lebih awal lebih baik — idealnya semasa kedua-dua pasangan masih sihat dan tiada pertikaian. Jangan tunggu sehingga berlaku kematian, perceraian atau sakit. Sesetengah pasangan buat serentak dengan wasiat mereka untuk perlindungan menyeluruh.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Boleh non-Muslim buat Deklarasi ini? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya. Deklarasi Harta Sepencarian RTB boleh dibuat oleh pasangan berkahwin tanpa mengira agama. Bagi bukan Muslim, ia digunakan dalam konteks pembahagian harta di bawah undang-undang sivil Malaysia.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apa yang berlaku kepada Deklarasi ini jika kami bercerai? <span class="arrow">▼</span></div>
+      <div class="faq-a">Dokumen Deklarasi masih relevan dan boleh digunakan sebagai asas pembahagian harta sepencarian semasa proses perceraian. Ia memudahkan proses dan mengurangkan pertikaian di mahkamah mengenai siapa memiliki apa.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div>
+    <h2>Lindungi Hak Anda & Pasangan Hari Ini</h2>
+    <p>Hanya RM1,000 untuk perlindungan harta sepencarian seumur hidup. Hubungi Desi Suriyani.</p>
+  </div>
+  <div class="cta-banner-btns">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+dan+pasangan+ingin+buat+Deklarasi+Harta+Sepencarian+melalui+RTB." class="btn-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+      WhatsApp Sekarang
+    </a>
+    <a href="tel:+60102228556" class="btn-secondary">📞 Telefon</a>
+  </div>
+</div>
+
+<footer>
+  <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/>
+  <p>© 2025 Desi Suriyani | Rakyat Trustee Berhad (202201016445)</p>
+  <a href="index.html">← Kembali ke Laman Utama</a>
+</footer>
+
+<a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+dan+pasangan+ingin+buat+Deklarasi+Harta+Sepencarian+melalui+RTB." class="wa-float">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".faq-q").forEach(function(q) {
+    q.addEventListener("click", function() {
+      var item = this.parentElement;
+      var wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function(i){ i.classList.remove("open"); });
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+});
+</script>
+</body>
+</html>

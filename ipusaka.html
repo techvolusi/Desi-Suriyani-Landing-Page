@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amanah i-Pusaka – Rakyat Trustee Berhad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      /* LIGHTER THEME */
+      --navy: #1e6a9e;
+      --navy-dark: #175f8c;
+      --navy-deeper: #123a5a;
+      --cyan: #39d8f8;
+      --cyan-light: #85e8fb;
+      --cyan-dim: rgba(57,216,248,0.18);
+      --cyan-glow: rgba(57,216,248,0.4);
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.80);
+      --gold: #e8c55a;
+      --card-bg: rgba(30,106,158,0.50);
+      --border: rgba(57,216,248,0.28);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:#174f7a;color:var(--white);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#174f7a}::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:3px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(18,58,90,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-logo img{height:40px}
+    .nav-back{display:flex;align-items:center;gap:0.5rem;color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+    .nav-back:hover{color:var(--cyan)}
+    .nav-cta{background:var(--cyan);color:var(--navy-deeper);padding:0.5rem 1.3rem;border-radius:50px;font-weight:600;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:all 0.25s;white-space:nowrap;box-shadow:0 0 18px var(--cyan-glow);}
+    .nav-cta:hover{background:var(--cyan-light);transform:translateY(-1px);box-shadow:0 0 28px var(--cyan-glow);}
+
+.hero{padding:8rem 6% 5rem;position:relative;overflow:hidden;background:linear-gradient(135deg, #1e6a9e 0%, #174f7a 50%, #123a5a 100%);}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 30%,rgba(30,106,158,0.5) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 10% 80%,rgba(57,216,248,0.12) 0%,transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--cyan-dim);border:1px solid var(--border);padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:600;color:var(--cyan);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.15;margin-bottom:1rem}
+    .hero h1 em{font-style:italic;color:var(--cyan)}
+    .hero-desc{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:2rem}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* CALCULATOR CARD */
+    .calc-card{background:var(--card-bg);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(57,216,248,0.08);position:relative;overflow:hidden;backdrop-filter:blur(12px);}
+    .calc-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .calc-label{font-size:0.72rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.2rem}
+    .calc-select-label{font-size:0.8rem;color:var(--muted);margin-bottom:0.4rem}
+    .calc-select{width:100%;background:rgba(18,58,90,0.8);border:1px solid var(--border);color:var(--white);padding:0.65rem 1rem;border-radius:10px;font-size:0.88rem;font-family:'DM Sans',sans-serif;margin-bottom:1.2rem;cursor:pointer;appearance:none;-webkit-appearance:none}
+    .calc-select:focus{outline:none;border-color:var(--cyan)}
+    .calc-divider{height:1px;background:var(--border);margin:1rem 0}
+    .calc-row{display:flex;justify-content:space-between;align-items:center;font-size:0.83rem;padding:0.45rem 0}
+    .calc-row .lbl{color:var(--muted)}
+    .calc-row .val{font-weight:600;color:var(--white)}
+    .calc-row .val.cyan{color:var(--cyan)}
+    .calc-row .val.gold{color:var(--gold)}
+    .calc-highlight{background:linear-gradient(135deg,rgba(57,216,248,0.12),rgba(30,106,158,0.4));border:1px solid rgba(57,216,248,0.3);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;text-align:center}
+    .calc-highlight .big{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--cyan);line-height:1}
+    .calc-highlight .sub{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+    .calc-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;background:#25D366;color:#fff;padding:0.85rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;margin-top:1rem;transition:all 0.25s;box-shadow:0 0 20px rgba(37,211,102,0.35);}
+    .calc-cta:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+
+.section{padding:5rem 6%}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.8rem}
+    .section-label::before, .section-label::after { content:''; flex:1; height:1px; background:rgba(57,216,248,0.3); min-width:30px; }
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:0.8rem}
+    .section-sub{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:620px}
+
+.kelebihan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+    .kelebihan-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s}
+    .kelebihan-card:hover{border-color:rgba(57,216,248,0.4);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+    .kelebihan-icon{font-size:1.8rem;margin-bottom:0.8rem}
+    .kelebihan-card h4{font-weight:600;font-size:0.95rem;margin-bottom:0.4rem}
+    .kelebihan-card p{font-size:0.82rem;color:var(--muted);line-height:1.6}
+
+/* PAKEJ TABLES */
+    .pakej-section{padding:5rem 6%;background:linear-gradient(180deg, #1e6a9e 0%, #174f7a 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .pakej-tabs{display:flex;gap:0.8rem;margin-bottom:2rem;flex-wrap:wrap}
+    .pakej-tab{padding:0.6rem 1.4rem;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.25s;font-family:'DM Sans',sans-serif}
+    .pakej-tab.active{background:var(--cyan);color:var(--navy-deeper);border-color:var(--cyan)}
+    .pakej-content{display:none}
+    .pakej-content.active{display:block}
+    .pakej-note{background:rgba(232,197,90,0.1);border:1px solid rgba(232,197,90,0.25);border-radius:10px;padding:0.9rem 1.2rem;font-size:0.82rem;color:rgba(255,255,255,0.85);line-height:1.6;margin-bottom:1.5rem}
+
+.price-table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}
+    .price-table{width:100%;border-collapse:collapse;font-size:0.85rem}
+    .price-table thead tr{background:var(--navy)}
+    .price-table th{padding:0.9rem 1.2rem;text-align:left;font-weight:600;font-size:0.78rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap}
+    .price-table td{padding:0.8rem 1.2rem;border-top:1px solid rgba(57,216,248,0.08);color:var(--muted)}
+    .price-table td:first-child{font-weight:600;color:var(--white)}
+    .price-table td.cyan{color:var(--cyan);font-weight:700}
+    .price-table td.gold{color:var(--gold);font-weight:600}
+    .price-table tr:hover td{background:rgba(57,216,248,0.08)}
+    .price-table tfoot tr{background:rgba(30,106,158,0.5)}
+    .price-table tfoot td{font-weight:700;color:var(--white);border-top:1px solid var(--border)}
+
+/* PROSES */
+    .proses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;position:relative}
+    .proses-grid::before{content:'';position:absolute;top:32px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);opacity:0.3}
+    .proses-step{text-align:center}
+    .proses-num{width:64px;height:64px;border-radius:50%;margin:0 auto 1rem;background:rgba(30,106,158,0.6);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+    .proses-num::before{content:attr(data-n);position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:var(--navy-deeper);font-size:0.68rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .proses-emoji{font-size:1.5rem}
+    .proses-step h4{font-weight:600;font-size:0.88rem;margin-bottom:0.4rem;font-family:'Playfair Display',serif;}
+    .proses-step p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* PROSES FLOW */
+    .flow-section{padding:5rem 6%;background:linear-gradient(180deg,rgba(30,106,158,0.2) 0%,transparent 100%)}
+    .flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;align-items:center}
+    .flow-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center}
+    .flow-arrow{text-align:center;color:var(--cyan);font-size:1.5rem}
+    .flow-card .flow-icon{font-size:2rem;margin-bottom:0.6rem}
+    .flow-card h4{font-size:0.9rem;font-weight:600;margin-bottom:0.3rem}
+    .flow-card p{font-size:0.78rem;color:var(--muted);line-height:1.5}
+    .flow-card .amount{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--cyan);margin:0.4rem 0}
+
+/* FAQ */
+    .faq-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+    .faq-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .faq-q{padding:1.1rem 1.4rem;font-weight:600;font-size:0.9rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+    .faq-q:hover{color:var(--cyan)}
+    .faq-q .arrow{font-size:0.7rem;transition:transform 0.3s;flex-shrink:0}
+    .faq-a{padding:0 1.4rem;max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:0.85rem;color:var(--muted);line-height:1.7}
+    .faq-item.open .faq-a{max-height:220px;padding:0 1.4rem 1.2rem}
+    .faq-item.open .arrow{transform:rotate(180deg);color:var(--cyan)}
+
+.cta-banner{margin:0 6% 5rem;background:linear-gradient(135deg, #1e6a9e 0%, rgba(57,216,248,0.2) 100%);border:1px solid rgba(57,216,248,0.3);border-radius:24px;padding:3.5rem 5%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2), inset 0 1px 0 rgba(57,216,248,0.25);}
+    .cta-banner::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow) 0%,transparent 70%)}
+    .cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:700;margin-bottom:0.4rem}
+    .cta-banner p{color:var(--muted);font-size:0.9rem}
+    .cta-banner-btns{display:flex;gap:0.8rem;flex-shrink:0;position:relative;z-index:1}
+
+.btn-wa{display:inline-flex;align-items:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.8rem 1.8rem;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 20px rgba(37,211,102,0.35);transition:all 0.25s}
+    .btn-wa:hover{background:#20c05a;transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,0.5);}
+    .btn-secondary{display:inline-flex;align-items:center;gap:0.5rem;border:1.5px solid var(--border);color:var(--white);padding:0.8rem 1.8rem;border-radius:50px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all 0.25s}
+    .btn-secondary:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
+
+footer{background:rgba(10,28,44,0.98);border-top:1px solid var(--border);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer img{height:36px}
+    footer p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+    footer a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+    footer a:hover{color:var(--cyan)}
+
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:500;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);animation:floatBounce 3s ease-in-out infinite}
+    .wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.7);}
+    @keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:768px){
+      .hero-grid{grid-template-columns:1fr}
+      .kelebihan-grid{grid-template-columns:1fr}
+      .proses-grid{grid-template-columns:repeat(2,1fr)}
+      .proses-grid::before{display:none}
+      .flow-grid{grid-template-columns:1fr}
+      .flow-arrow{transform:rotate(90deg)}
+      .cta-banner{flex-direction:column;text-align:center;margin:0 4% 4rem}
+      .cta-banner-btns{flex-direction:column;width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/></div>
+  <a href="https://dss-solution.com/DSS_Estate_Planner" class="nav-back">← Kembali ke Laman Utama</a>
+  <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Amanah+i-Pusaka." class="nav-cta">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15"><path fill="#25D366" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+    Tanya Sekarang
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">🛡️ Produk Rakyat Trustee Berhad</div>
+      <h1>Amanah i-Pusaka<br/><em>Kos Pusaka Percuma</em><br/>Sehingga RM200,000</h1>
+      <p class="hero-desc">Produk tabung amanah yang membantu waris menyelesaikan kos pentadbiran pusaka selepas pemergian anda. Bayaran serendah RM20/bulan. Tiada pemeriksaan kesihatan diperlukan.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Amanah+i-Pusaka+Rakyat+Trustee." class="btn-wa">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+          Daftar Sekarang
+        </a>
+        <a href="#pakej" class="btn-secondary">Lihat Pakej & Harga ↓</a>
+      </div>
+    </div>
+
+<div class="calc-card">
+      <div class="calc-label">🧮 Kira Bayaran Bulanan Anda</div>
+      <div class="calc-select-label">Pilih Pakej:</div>
+      <select class="calc-select" id="pakejSelect" onchange="updateCalc()">
+        <optgroup label="— Pakej Standard —">
+          <option value="20000|20|standard">RM20,000 → RM20/bulan</option>
+          <option value="40000|40|standard">RM40,000 → RM40/bulan</option>
+          <option value="60000|60|standard" selected>RM60,000 → RM60/bulan</option>
+          <option value="80000|80|standard">RM80,000 → RM80/bulan</option>
+          <option value="100000|100|standard">RM100,000 → RM100/bulan</option>
+        </optgroup>
+        <optgroup label="— Pakej Premium (Wasiat Percuma) —">
+          <option value="120000|120|premium">RM120,000 → RM120/bulan</option>
+          <option value="140000|140|premium">RM140,000 → RM140/bulan</option>
+          <option value="160000|160|premium">RM160,000 → RM160/bulan</option>
+          <option value="180000|180|premium">RM180,000 → RM180/bulan</option>
+          <option value="200000|200|premium">RM200,000 → RM200/bulan</option>
+        </optgroup>
+      </select>
+
+<div class="calc-highlight">
+        <div class="big" id="calc-monthly">RM60</div>
+        <div class="sub">Bayaran Bulanan</div>
+      </div>
+
+<div class="calc-row"><span class="lbl">Tabung Amanah</span><span class="val cyan" id="calc-tabung">RM60,000</span></div>
+      <div class="calc-row"><span class="lbl">Bayaran Tahunan</span><span class="val" id="calc-yearly">RM720</span></div>
+      <div class="calc-row"><span class="lbl">Fi Pendaftaran Pusaka (anggaran)</span><span class="val" id="calc-fi">RM20,000</span></div>
+      <div class="calc-row"><span class="lbl">Baki untuk Waris</span><span class="val gold" id="calc-baki">RM40,000</span></div>
+      <div class="calc-row"><span class="lbl">Wasiat Digital</span><span class="val" id="calc-wasiat">Tidak termasuk</span></div>
+      <div class="calc-divider"></div>
+      <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Amanah+i-Pusaka." class="calc-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+        Daftar Pakej Ini
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Kelebihan</div>
+  <h2 class="section-title">Mengapa Pilih Amanah i-Pusaka?</h2>
+  <p class="section-sub">Direka khas untuk memastikan waris anda tidak terbeban dengan kos pentadbiran pusaka yang mencecah puluhan ribu ringgit.</p>
+  <div class="kelebihan-grid">
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">💰</div>
+      <h4>Kos Urus Pusaka Percuma</h4>
+      <p>Tabung amanah menampung kos pentadbiran pusaka sehingga RM200,000. Waris tidak perlu keluar poket.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">💊</div>
+      <h4>Tiada Pemeriksaan Kesihatan</h4>
+      <p>Boleh daftar walaupun ada penyakit sedia ada (untuk pakej RM20k–RM60k). Mudah dan cepat.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🎂</div>
+      <h4>Umur Penyertaan Hingga 79 Tahun</h4>
+      <p>Terbuka untuk semua peringkat umur — tidak terlambat untuk mula melindungi pusaka anda.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🧾</div>
+      <h4>Pengecualian Cukai Pendapatan</h4>
+      <p>Caruman Amanah i-Pusaka layak mendapat pengecualian cukai pendapatan di Malaysia.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">🏥</div>
+      <h4>Manfaat Kematian & Hilang Upaya</h4>
+      <p>Perlindungan manfaat kematian hingga umur 80 tahun dan hilang upaya kekal hingga 70 tahun.</p>
+    </div>
+    <div class="kelebihan-card">
+      <div class="kelebihan-icon">📜</div>
+      <h4>Pakej Premium — Wasiat Percuma</h4>
+      <p>Pakej RM120k ke atas datang dengan Wasiat Digital percuma. Dua perlindungan dalam satu pakej.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pakej-section" id="pakej">
+  <div class="section-label">Pakej & Harga</div>
+  <h2 class="section-title">Senarai Lengkap Pakej Amanah i-Pusaka</h2>
+  <p class="section-sub" style="margin-bottom:2rem">Pilih jumlah tabung amanah yang sesuai dengan keperluan anda. Semua pakej termasuk manfaat kematian & hilang upaya.</p>
+
+<div class="pakej-tabs">
+    <button class="pakej-tab active" onclick="switchPakej('standard')">Pakej Standard</button>
+    <button class="pakej-tab" onclick="switchPakej('premium')">Pakej Premium (Wasiat Percuma)</button>
+  </div>
+
+<div class="pakej-content active" id="p-standard">
+    <div class="pakej-note">⚠️ Pelanggan yang menghidap <strong>penyakit sedia ada</strong> dibenarkan melanggan pakej RM20,000 sehingga RM60,000 sahaja tanpa Pengisytiharan Kesihatan.</div>
+    <div class="price-table-wrap">
+      <table class="price-table">
+        <thead><tr><th>Tabung Amanah</th><th>Bayaran Bulanan</th><th>Bayaran Tahunan</th><th>Fi Pusaka (anggaran)</th><th>Baki Untuk Waris</th></tr></thead>
+        <tbody>
+          <tr><td>RM20,000</td><td class="cyan">RM20</td><td>RM240</td><td>RM20,000</td><td class="gold">RM0 (penuh kos)</td></tr>
+          <tr><td>RM40,000</td><td class="cyan">RM40</td><td>RM480</td><td>RM20,000</td><td class="gold">RM20,000</td></tr>
+          <tr><td>RM60,000</td><td class="cyan">RM60</td><td>RM720</td><td>RM20,000</td><td class="gold">RM40,000</td></tr>
+          <tr><td>RM80,000</td><td class="cyan">RM80</td><td>RM960</td><td>RM20,000</td><td class="gold">RM60,000</td></tr>
+          <tr><td>RM100,000</td><td class="cyan">RM100</td><td>RM1,200</td><td>RM20,000</td><td class="gold">RM80,000</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">* Fi pusaka adalah anggaran. Kiraan sebenar: 1.8% dari nilai aset + kos pihak ketiga ~RM2,000</td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <br/>
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Amanah+i-Pusaka+Pakej+Standard." class="btn-wa" style="display:inline-flex">Daftar Pakej Standard</a>
+  </div>
+
+<div class="pakej-content" id="p-premium">
+    <div class="pakej-note">✅ Pakej Premium termasuk <strong>Wasiat Digital percuma</strong> — perlindungan lengkap dalam satu pakej. Sesuai untuk pemilik harta yang lebih besar.</div>
+    <div class="price-table-wrap">
+      <table class="price-table">
+        <thead><tr><th>Tabung Amanah</th><th>Bayaran Bulanan</th><th>Bayaran Tahunan</th><th>Fi Pusaka (anggaran)</th><th>Baki Untuk Waris</th></tr></thead>
+        <tbody>
+          <tr><td>RM120,000</td><td class="cyan">RM120</td><td>RM1,440</td><td>RM20,000</td><td class="gold">RM100,000</td></tr>
+          <tr><td>RM140,000</td><td class="cyan">RM140</td><td>RM1,680</td><td>RM20,000</td><td class="gold">RM120,000</td></tr>
+          <tr><td>RM160,000</td><td class="cyan">RM160</td><td>RM1,920</td><td>RM20,000</td><td class="gold">RM140,000</td></tr>
+          <tr><td>RM180,000</td><td class="cyan">RM180</td><td>RM2,160</td><td>RM20,000</td><td class="gold">RM160,000</td></tr>
+          <tr><td>RM200,000</td><td class="cyan">RM200</td><td>RM2,400</td><td>RM20,000</td><td class="gold">RM180,000</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">✓ Wasiat Digital percuma disertakan dalam semua pakej Premium</td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <br/>
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Amanah+i-Pusaka+Pakej+Premium+(Wasiat+Percuma)." class="btn-wa" style="display:inline-flex">Daftar Pakej Premium</a>
+  </div>
+</section>
+
+<section class="flow-section">
+  <div class="section-label">Bagaimana Ia Berfungsi</div>
+  <h2 class="section-title">Proses Amanah i-Pusaka</h2>
+  <p class="section-sub">Contoh: Tabung RM60,000 dengan bayaran RM60/bulan</p>
+  <div class="flow-grid" style="margin-top:2rem">
+    <div class="flow-card">
+      <div class="flow-icon">👤</div>
+      <h4>Anda Mendaftar</h4>
+      <div class="amount">RM60/bulan</div>
+      <p>Bayaran bulanan masuk ke Tabung Amanah RTB</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card" style="border-color:rgba(57,216,248,0.4)">
+      <div class="flow-icon">🏛️</div>
+      <h4>RTB Proses Pusaka</h4>
+      <div class="amount">RM20,000</div>
+      <p>RTB gunakan tabung untuk tanggung kos pentadbiran pusaka</p>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card">
+      <div class="flow-icon">👨‍👩‍👧</div>
+      <h4>Waris Terima Baki</h4>
+      <div class="amount" style="color:var(--gold)">RM40,000</div>
+      <p>Baki tabung diagihkan kepada waris/benefisiari</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:3rem">
+  <div class="section-label">Cara Daftar</div>
+  <h2 class="section-title">4 Langkah Mudah</h2>
+  <div class="proses-grid">
+    <div class="proses-step">
+      <div class="proses-num" data-n="1"><span class="proses-emoji">📞</span></div>
+      <h4>Hubungi Desi Suriyani</h4>
+      <p>WhatsApp untuk konsultasi percuma. Pilih pakej yang sesuai dengan keperluan anda.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num" data-n="2"><span class="proses-emoji">📋</span></div>
+      <h4>Isi Borang Permohonan</h4>
+      <p>Lengkapkan borang dan senaraikan benefisiari. Tiada pemeriksaan kesihatan untuk pakej standard.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num" data-n="3"><span class="proses-emoji">💳</span></div>
+      <h4>Bayaran Bulanan Aktif</h4>
+      <p>Tetapkan auto-debit bulanan. Tabung amanah anda mula terkumpul dari hari pertama.</p>
+    </div>
+    <div class="proses-step">
+      <div class="proses-num" data-n="4"><span class="proses-emoji">🛡️</span></div>
+      <h4>Perlindungan Aktif Segera</h4>
+      <p>Manfaat kematian & hilang upaya aktif. RTB sedia untuk urus pusaka bila tiba masanya.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;max-width:780px;margin:0 auto;padding-left:6%;padding-right:6%">
+  <div class="section-label">Soalan Lazim</div>
+  <h2 class="section-title">FAQ Amanah i-Pusaka</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Boleh saya daftar walaupun ada penyakit kronik? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya! Pelanggan dengan penyakit sedia ada boleh melanggan pakej RM20,000 hingga RM60,000 tanpa perlu membuat Pengisytiharan Kesihatan. Ini keistimewaan unik Amanah i-Pusaka berbanding produk lain.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Apa yang berlaku jika saya berhenti bayar? <span class="arrow">▼</span></div>
+      <div class="faq-a">Jika caruman terhenti, manfaat perlindungan akan tergugur. Tabung yang terkumpul masih milik anda tetapi RTB tidak lagi berperanan sebagai Wasi. Sila hubungi perunding anda untuk maklumat lanjut.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Boleh saya tukar pakej ke pakej yang lebih besar? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya, boleh upgrade pakej bila-bila masa tertakluk kepada syarat kelayakan semasa. Hubungi Desi Suriyani untuk proses pertukaran pakej.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Adakah wang tabung ini selamat dan patuh syariah? <span class="arrow">▼</span></div>
+      <div class="faq-a">Ya. Rakyat Trustee Berhad adalah syarikat amanah berlesen di bawah Akta Syarikat Amanah 1949 dan mempunyai Lembaga Penasihat Syariah tersendiri yang memastikan semua produk patuh syariah.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Siapa yang layak menjadi benefisiari? <span class="arrow">▼</span></div>
+      <div class="faq-a">Anda boleh melantik sesiapa sahaja sebagai benefisiari — ahli keluarga, isteri/suami, anak, ibu bapa atau mana-mana individu yang anda percaya. Ini berbeza dengan faraid yang terikat kepada waris tertentu sahaja.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div>
+    <h2>Mulakan Perlindungan Anda Dari RM20/Bulan</h2>
+    <p>Konsultasi percuma. Tiada pemeriksaan kesihatan. Daftar hari ini.</p>
+  </div>
+  <div class="cta-banner-btns">
+    <a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+daftar+Amanah+i-Pusaka+Rakyat+Trustee.+Boleh+terangkan+pakej+yang+sesuai%3F" class="btn-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="18" height="18"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+      WhatsApp Sekarang
+    </a>
+    <a href="tel:+60102228556" class="btn-secondary">📞 Telefon</a>
+  </div>
+</div>
+
+<footer>
+  <img src="https://www.rakyattrustee.com.my/wp-content/uploads/2022/06/RTB-Logo.png" alt="Rakyat Trustee Berhad" onerror="this.style.display='none'"/>
+  <p>© 2025 Desi Suriyani | Rakyat Trustee Berhad (202201016445)</p>
+  <a href="index.html">← Kembali ke Laman Utama</a>
+</footer>
+
+<a href="https://wa.me/60102228556?text=Assalamualaikum%2C+saya+ingin+tahu+lebih+lanjut+tentang+Amanah+i-Pusaka." class="wa-float">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.2 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4z"/><path fill="#25D366" d="M24 6.5C14.3 6.5 6.5 14.3 6.5 24c0 3.3.9 6.4 2.5 9.1L7 41l8.1-2c2.6 1.4 5.6 2.2 8.9 2.2 9.7 0 17.5-7.8 17.5-17.5S33.7 6.5 24 6.5z"/><path fill="#fff" d="M33.5 28.6c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.4-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8-.1-.2-1-2.5-1.4-3.4-.4-.9-.7-.8-1-.8h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.2.4-1.1.4-2 .3-2.2-.2-.2-.5-.3-1-.5z"/></svg>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var data = {
+    "20000|20|standard":  {monthly:20,  yearly:240,  tabung:"RM20,000", fi:"RM20,000", baki:"RM0",       wasiat:"Tidak termasuk"},
+    "40000|40|standard":  {monthly:40,  yearly:480,  tabung:"RM40,000", fi:"RM20,000", baki:"RM20,000",  wasiat:"Tidak termasuk"},
+    "60000|60|standard":  {monthly:60,  yearly:720,  tabung:"RM60,000", fi:"RM20,000", baki:"RM40,000",  wasiat:"Tidak termasuk"},
+    "80000|80|standard":  {monthly:80,  yearly:960,  tabung:"RM80,000", fi:"RM20,000", baki:"RM60,000",  wasiat:"Tidak termasuk"},
+    "100000|100|standard":{monthly:100, yearly:1200, tabung:"RM100,000",fi:"RM20,000", baki:"RM80,000",  wasiat:"Tidak termasuk"},
+    "120000|120|premium": {monthly:120, yearly:1440, tabung:"RM120,000",fi:"RM20,000", baki:"RM100,000", wasiat:"✓ Percuma"},
+    "140000|140|premium": {monthly:140, yearly:1680, tabung:"RM140,000",fi:"RM20,000", baki:"RM120,000", wasiat:"✓ Percuma"},
+    "160000|160|premium": {monthly:160, yearly:1920, tabung:"RM160,000",fi:"RM20,000", baki:"RM140,000", wasiat:"✓ Percuma"},
+    "180000|180|premium": {monthly:180, yearly:2160, tabung:"RM180,000",fi:"RM20,000", baki:"RM160,000", wasiat:"✓ Percuma"},
+    "200000|200|premium": {monthly:200, yearly:2400, tabung:"RM200,000",fi:"RM20,000", baki:"RM180,000", wasiat:"✓ Percuma"},
+  };
+
+  window.updateCalc = function() {
+    var key = document.getElementById("pakejSelect").value;
+    var d = data[key];
+    if (!d) return;
+    document.getElementById("calc-monthly").textContent = "RM" + d.monthly;
+    document.getElementById("calc-tabung").textContent = d.tabung;
+    document.getElementById("calc-yearly").textContent = "RM" + d.yearly.toLocaleString();
+    document.getElementById("calc-fi").textContent = d.fi;
+    document.getElementById("calc-baki").textContent = d.baki;
+    var w = document.getElementById("calc-wasiat");
+    w.textContent = d.wasiat;
+    w.style.color = d.wasiat.includes("Percuma") ? "var(--cyan)" : "var(--muted)";
+  };
+
+  window.switchPakej = function(type) {
+    document.querySelectorAll(".pakej-tab").forEach(function(t,i){
+      t.classList.toggle("active", (type==="standard"&&i===0)||(type==="premium"&&i===1));
+    });
+    document.getElementById("p-standard").classList.toggle("active", type==="standard");
+    document.getElementById("p-premium").classList.toggle("active", type==="premium");
+  };
+
+  document.querySelectorAll(".faq-q").forEach(function(q) {
+    q.addEventListener("click", function() {
+      var item = this.parentElement;
+      var wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function(i){ i.classList.remove("open"); });
+      if (!wasOpen) item.classList.add("open");
+    });
+  });
+});
+</script>
+</body>
+</html>
